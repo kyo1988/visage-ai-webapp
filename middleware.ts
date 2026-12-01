@@ -1,5 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
+import { sharingUnavailable } from './app/lib/sharing-unavailable';
 
 // B2B suspension (2026-11-18, owner-approved):
 // Visage AI focuses on the consumer iPhone app. B2B pages are temporarily
@@ -31,6 +32,9 @@ const SUSPENDED_SEGMENTS = new Set([
   'direct-view',
   'security', // legacy unprefixed alias family for docs/security
 ]);
+
+// Cover old unprefixed links and current locale-prefixed sharing routes.
+const STOPPED_SHARE_PATH = /^\/(?:(?:ja|en)\/)?(?:report|result|direct-view|store-demo)(?:\/|$)/;
 
 const STOPPED_APIS = new Set(['/api/demo-request', '/api/whitepaper/submit']);
 
@@ -72,6 +76,10 @@ export default function middleware(req: NextRequest) {
   const url = new URL(req.url);
   const p = url.pathname;
 
+  if (STOPPED_SHARE_PATH.test(p)) {
+    return sharingUnavailable(req);
+  }
+
   // Stop form-submission APIs first: the handlers never run.
   if (STOPPED_APIS.has(p)) {
     return NextResponse.json(
@@ -109,5 +117,11 @@ export default function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|favicon.ico|robots.txt|sitemap.xml|og.jpg|.*\\..*).*)'],
+  matcher: [
+    '/report/:path*', '/:locale(ja|en)/report/:path*',
+    '/result/:path*', '/:locale(ja|en)/result/:path*',
+    '/direct-view/:path*', '/:locale(ja|en)/direct-view/:path*',
+    '/store-demo/:path*', '/:locale(ja|en)/store-demo/:path*',
+    '/((?!_next|favicon.ico|robots.txt|sitemap.xml|og.jpg|.*\\..*).*)',
+  ],
 };
