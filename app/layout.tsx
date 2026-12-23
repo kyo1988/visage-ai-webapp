@@ -7,7 +7,7 @@ const base =
 
 export const metadata: Metadata = {
   title: "Visage AI",
-  description: "AI-powered skin analysis and ingredient recommendations",
+  description: "See how your skin looks in one photo, in five plain readings.",
   metadataBase: new URL(base),
 };
 

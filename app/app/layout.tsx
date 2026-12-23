@@ -5,9 +5,9 @@ import AppCookieBanner from "./AppCookieBanner";
 const base =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.visageaiconsulting.com";
 
-const TITLE = "Visage AI — One photo. One clear skincare priority.";
+const TITLE = "Visage AI — See how your skin looks in one photo";
 const DESCRIPTION =
-  "Photo-based skin assessment with a suggested priority. Routine Check separately checks saved product categories, which may differ from Today's Priority.";
+  "Five plain readings from one photo: texture, brightness, clarity, lip line and eye area, next to your earlier records. Cosmetic information only, not a medical diagnosis.";
 
 export const metadata: Metadata = {
   title: TITLE,

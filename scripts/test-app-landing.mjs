@@ -14,7 +14,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const en = JSON.parse(read('messages/en.json'));
 const ja = JSON.parse(read('messages/ja.json'));
 const copy = en.landing.consumerApp;
-const destination = 'https://apps.apple.com/app/visage-ai-skin-advisor/id6748892785?ppid=2e97fead-211e-4219-a353-5ec1246b3730&pt=127999842&ct=owned-web-pvf-oct26&mt=8';
+const destination = 'https://apps.apple.com/app/visage-ai-skin-advisor/id6748892785?pt=127999842&ct=owned-web-pvf-oct26&mt=8';
 
 function load(file, imports = {}, globals = {}) {
   const module = { exports: {} };
@@ -55,22 +55,21 @@ test('editorial product-first hero matches reviewed direction, preserves source 
   const all = elements(tree);
   assert.equal(all.filter((el) => el.type === 'h1').length, 1);
   const html = renderToStaticMarkup(tree);
-  assert.ok(html.includes('Not sure what'));
-  assert.ok(html.includes('to focus on?'));
-  assert.ok(html.includes('One photo. One suggested priority.'));
+  assert.ok(html.includes('See how your skin'));
+  assert.ok(html.includes('looks in one photo.'));
+  assert.ok(html.includes('Five plain readings, next to your earlier records.'));
   assert.ok(html.includes('Take or choose a photo'));
-  assert.ok(html.includes('Example result'));
-  assert.ok(html.includes('Example result · yours may differ'));
-  assert.ok(html.includes('See what you have.'));
+  assert.ok(html.includes('Example with sample data · yours will differ'));
+  assert.ok(html.includes('Keep the day simple.'));
   assert.ok(html.includes('Look back, with context.'));
-  assert.ok(html.includes('Suggested when usable photo measurements are available.'));
+  assert.ok(html.includes('Higher is not better or worse.'));
   assert.ok(html.includes('Not a medical diagnosis.'));
   assert.ok(!html.includes('Less guessing.'));
-  const order = ['Not sure what', 'Take or choose a photo', 'Example result', 'Get Visage AI', 'See what you have.', 'Look back, with context.'];
+  const order = ['See how your skin', 'Take or choose a photo', 'Example with sample data', 'Get Visage AI', 'Keep the day simple.', 'Look back, with context.'];
   for (let i = 1; i < order.length; i++) assert.ok(html.indexOf(order[i - 1]) < html.indexOf(order[i]));
   assert.ok(html.includes(copy.freeLabel));
   assert.ok(all.some((el) => el.type === 'a' && el.props.href === '/en/privacy'));
-  assert.ok(all.some((el) => el.type === 'a' && el.props.href === '/en'));
+  assert.ok(all.some((el) => el.type === 'a' && el.props.href === '/en/contact'));
 });
 
 test('premium-clean LP keeps one restrained visual system without decorative badges, gradients or fake proof', () => {
@@ -84,25 +83,28 @@ test('premium-clean LP keeps one restrained visual system without decorative bad
   assert.doesNotMatch(source, /photo-input-editorial\.svg|hand holding an iPhone/);
   assert.doesNotMatch(source, /photo-input-moment\.svg/);
   assert.match(source, /bg-\[#292b28\]/);
-  assert.match(source, /Example result/);
-  assert.match(source, /usable photo measurements/);
-  assert.match(source, /Cosmetic guidance only/);
-  assert.equal((source.match(/todays-priority\.png/g) || []).length, 1);
+  assert.match(source, /Example with sample data/);
+  assert.match(source, /Cosmetic information only/);
+  assert.equal((source.match(/report-readings\.png/g) || []).length, 1);
+  // Screens and claims from before 4.11.0 must not come back.
+  assert.doesNotMatch(source, /app-landing\/496\/[a-z-]+\.png|[?&]ppid=|suggested priority|One possible priority/i);
   assert.equal((source.match(/<Image/g) || []).length, 4);
   assert.doesNotMatch(source, /id="priority"/);
   const html = renderToStaticMarkup(page());
-  assert.ok(html.indexOf('Get Visage AI') > html.indexOf('Example result'));
+  assert.ok(html.indexOf('Get Visage AI') > html.indexOf('Example with sample data'));
 });
 
-test('copy distinguishes category presence, priority and measured comparison from efficacy claims', () => {
-  assert.match(copy.step3Body, /category being checked may be different from Today's Priority/);
-  assert.match(copy.step3Body, /If a saved-category gap is confirmed and an eligible product is available/);
-  for (const action of ['Not now', 'Save', 'Buy online']) assert.ok(copy.step3Body.includes(action));
+test('copy distinguishes category presence and readings from efficacy claims', () => {
+  assert.match(copy.step3Body, /based only on the categories you listed/);
+  assert.match(copy.step3Body, /does not mean you need to buy a product/);
+  assert.match(copy.heroBody, /Higher is not better or worse/);
+  assert.doesNotMatch(JSON.stringify(copy), /priority/i);
+  assert.doesNotMatch(JSON.stringify(ja.landing.consumerApp), /優先事項|Priority/);
   assert.match(copy.routineLimit, /category presence only/);
   for (const limit of ['ingredient compatibility', 'product effectiveness', 'consistent use', 'whole routine']) assert.ok(copy.routineLimit.includes(limit));
-  assert.match(copy.screenDisclosure, /example results and products, not a customer analysis/);
-  assert.match(copy.journeyBody, /not a promise of improvement/);
-  assert.equal(copy.trustMedical, 'Beauty guidance, not medical diagnosis');
+  assert.match(copy.screenDisclosure, /sample data, not a customer analysis/);
+  assert.match(copy.journeyBody, /does not prove that skin has improved/);
+  assert.equal(copy.trustMedical, 'Cosmetic information, not a medical diagnosis');
 });
 
 test('both CTA entrances preserve canonical destination and existing event payload with QA UTMs', () => {
@@ -113,7 +115,7 @@ test('both CTA entrances preserve canonical destination and existing event paylo
   links.forEach((link, i) => {
     assert.equal(link.props.href, destination);
     assert.equal(link.props.children, 'Get Visage AI');
-    assert.ok(!/rounded-full|bg-\\[|border-/.test(link.props.className), 'CTA must remain buttonless');
+    assert.ok(!/rounded-full|bg-\[|border-/.test(link.props.className), 'CTA must remain buttonless');
     assert.match(link.props.className, /underline/);
     assert.equal(link.props.target, '_blank');
     assert.match(link.props.rel, /noopener/);
@@ -131,18 +133,18 @@ test('existing UTM capture survives navigation without sending QA or user identi
   window.location.search = '';
   assert.equal(utm.getCurrentUtms().utm_campaign, 'b1_lp_20261020');
   assert.equal(utm.getCurrentUtms().diagnosisId, undefined);
-  assert.deepEqual([...new URL(destination).searchParams.keys()], ['ppid', 'pt', 'ct', 'mt']);
+  assert.deepEqual([...new URL(destination).searchParams.keys()], ['pt', 'ct', 'mt']);
 });
 
 for (const choice of ['granted', 'denied']) {
   test(`PR #47 consent ${choice} is immediately queued as Arguments, persists and closes`, () => {
     const storage = new Map();
-    const window = { dataLayer: [] };
+    const window = { dataLayer: [], dispatchEvent() {} };
     let visible = false;
     const effects = [];
     const Banner = load('app/app/AppCookieBanner.tsx', {
       react: { useState: () => [visible, (next) => { visible = next; }], useEffect: (effect) => effects.push(effect) },
-    }, { window, localStorage: { getItem: (key) => storage.get(key), setItem: (key, value) => storage.set(key, value) } }).default;
+    }, { window, Event: class { constructor(type) { this.type = type; } }, localStorage: { getItem: (key) => storage.get(key), setItem: (key, value) => storage.set(key, value) } }).default;
     assert.equal(Banner(), null);
     effects.shift()();
     assert.equal(visible, true);
@@ -192,22 +194,21 @@ test('a true-screen image-led hero precedes honest saved-routine and journey cap
   const images = all.filter((el) => el.type === 'img');
   assert.deepEqual(images.map((el) => el.props.src), [
     '/images/app-landing/496/photo-input-still-life.webp',
-    '/images/app-landing/496/todays-priority.png',
-    '/images/app-landing/496/routine-check.png',
-    '/images/app-landing/496/skin-journey.png',
+    '/images/app-landing/411/report-readings.png',
+    '/images/app-landing/411/action-plan-routine.png',
+    '/images/app-landing/411/skin-journey.png',
   ]);
   assert.deepEqual(images.map((el) => [el.props.width, el.props.height]), [
-    [820, 265], [1086, 660], [1080, 970], [1146, 2355],
+    [820, 265], [1206, 1490], [1206, 1310], [1206, 1830],
   ]);
   assert.ok(images.every((el) => el.props.alt.length > 20));
   assert.ok(!images.some((el) => /hand holding|person holding|face portrait/i.test(el.props.alt)));
   const html = renderToStaticMarkup(page());
-  assert.ok(html.indexOf('Take or choose a photo') < html.indexOf('Example result'));
-  assert.ok(html.indexOf('Example result') < html.indexOf('See what you have.'));
-  assert.ok(html.indexOf('See what you have.') < html.indexOf('Look back, with context.'));
-  assert.ok(html.includes('usable photo measurements'));
+  assert.ok(html.indexOf('Take or choose a photo') < html.indexOf('Example with sample data'));
+  assert.ok(html.indexOf('Example with sample data') < html.indexOf('Keep the day simple.'));
+  assert.ok(html.indexOf('Keep the day simple.') < html.indexOf('Look back, with context.'));
   assert.ok(html.includes('Buying more is always optional.'));
-  assert.ok(html.includes('saved product categories'));
+  assert.ok(html.includes('not on your photo readings'));
   assert.ok(html.includes('Changes are not proof'));
   assert.ok(!html.includes('Analyze Again'));
 });
@@ -217,13 +218,13 @@ test('Product Value First metadata is aligned without a placeholder share image'
     'next/script': { __esModule: true, default: () => null },
     './AppCookieBanner': { __esModule: true, default: () => null },
   }, { URL });
-  assert.equal(metadata.title, 'Visage AI — One photo. One clear skincare priority.');
+  assert.equal(metadata.title, 'Visage AI — See how your skin looks in one photo');
   assert.equal(metadata.openGraph.title, metadata.title);
   assert.equal(metadata.twitter.title, metadata.title);
   assert.equal(metadata.openGraph.description, metadata.description);
   assert.equal(metadata.twitter.description, metadata.description);
-  assert.match(metadata.description, /suggested priority/);
-  assert.match(metadata.description, /separately checks saved product categories, which may differ/);
+  assert.match(metadata.description, /Five plain readings/);
+  assert.match(metadata.description, /not a medical diagnosis/);
   assert.equal(metadata.openGraph.images, undefined);
   assert.equal(metadata.twitter.images, undefined);
   assert.equal(metadata.twitter.card, 'summary');

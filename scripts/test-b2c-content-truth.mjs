@@ -23,8 +23,8 @@ test('six existing slugs, hypothesis taxonomy and related-page graph remain inta
  for(const p of pages){assert.equal(source.getB2CSearchPage(p.slug),p);assert.equal(source.getRelatedPages(p).length,p.relatedSlugs.length);assert.ok(p.sections.length>=4);assert.ok(p.faqs.length>=3)}
 });
 
-test('every acquisition CTA introduces a photo-based suggested priority rather than promising coverage',()=>{
- for(const p of pages){assert.match(p.cta.body,/photo/i);assert.match(p.cta.body,/suggested priority/i);assert.equal(p.cta.label,'Explore Visage AI');assert.doesNotMatch(p.cta.body,/already covers|checks your current products against|so you know before you buy/i)}
+test('every acquisition CTA introduces the photo readings rather than promising coverage or a priority',()=>{
+ for(const p of pages){assert.match(p.cta.body,/photo/i);assert.match(p.cta.body,/readings/i);assert.doesNotMatch(p.cta.body,/priority/i);assert.equal(p.cta.label,'Explore Visage AI');assert.doesNotMatch(p.cta.body,/already covers|checks your current products against|so you know before you buy/i)}
  const c=read('app/learn/LearnCta.tsx');assert.match(c,/href="\/app"/);assert.match(c,/track\("seo_app_cta_click", \{ slug, hypothesis, from: "learn" \}\)/);
 });
 
@@ -37,9 +37,22 @@ test('routine and measurement claims preserve product boundaries',()=>{
  const all=JSON.stringify(pages);assert.doesNotMatch(all,/compares your stated priority against|tells you plainly whether it.s already covered|What a routine check can tell you is whether your steps/);
 });
 
+test('articles describe 4.11.0, not the earlier photo-based priority',()=>{
+ const ja=read('content/b2c-search-pages-ja.ts');
+ assert.doesNotMatch(JSON.stringify(pages),/Today's Priority|suggested priority/i);
+ assert.doesNotMatch(ja,/今日の優先事項|1つの優先事項/);
+ assert.match(ja,/高い・低いは良し悪しを意味せず/);
+});
+
+test('an unknown first path segment is a 404 before any message file is imported',()=>{
+ const layout=read('app/[locale]/layout.tsx');
+ assert.match(layout,/if \(locale !== "en" && locale !== "ja"\) notFound\(\);/);
+ assert.ok(layout.indexOf('notFound();')<layout.indexOf('await import('));
+});
+
 test('only approved captures are used with true PNG dimensions and faithful alt text',()=>{
- const allowed=new Set(['todays-priority.png','routine-check.png','skin-journey.png']);
- for(const p of pages){const name=path.basename(p.image.src);assert.ok(allowed.has(name));const b=fs.readFileSync(path.join(root,'public',p.image.src));assert.equal(b.toString('ascii',1,4),'PNG');assert.equal(p.image.width,b.readUInt32BE(16));assert.equal(p.image.height,b.readUInt32BE(20));if(name==='routine-check.png'){assert.match(p.image.alt,/share card/i);assert.doesNotMatch(p.image.alt,/already covers|listing current products/)} }
+ const allowed=new Set(['report-readings.png','action-plan-routine.png','skin-journey.png']);
+ for(const p of pages){const name=path.basename(p.image.src);assert.match(p.image.src,/\/app-landing\/411\//);assert.match(p.image.alt,/sample data/i);assert.ok(allowed.has(name));const b=fs.readFileSync(path.join(root,'public',p.image.src));assert.equal(b.toString('ascii',1,4),'PNG');assert.equal(p.image.width,b.readUInt32BE(16));assert.equal(p.image.height,b.readUInt32BE(20));assert.doesNotMatch(p.image.alt,/already covers|improve/i)}
  const render=read('app/learn/[slug]/page.tsx');assert.match(render,/width=\{page.image.width\}/);assert.match(render,/height=\{page.image.height\}/);
 });
 

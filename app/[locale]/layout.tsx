@@ -5,6 +5,7 @@ import { I18nProvider } from '@/app/lib/intl';
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Suspense } from "react";
+import { notFound } from "next/navigation";
 import AnalyticsListener from "../analytics-listener";
 import MetaPixelListener from "../meta-pixel-listener";
 import CookieBanner from "@/components/CookieBanner";
@@ -23,6 +24,9 @@ export default async function RootLayout({
   children: React.ReactNode;
   params: {locale: 'ja' | 'en'};
 }) {
+  // Any other first segment (/llms.txt, /b2b) is not a page. Without this the
+  // import below throws and the visitor gets a 500.
+  if (locale !== "en" && locale !== "ja") notFound();
   const messages = (await import(`../../messages/${locale}.json`)).default as any;
   const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
   const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();

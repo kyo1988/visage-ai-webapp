@@ -52,10 +52,10 @@ export const b2cSearchPages: B2CSearchPage[] = [
     slug: "is-my-skincare-routine-enough",
     title: "Is My Skincare Routine Enough? What a Routine Check Can Tell You",
     description:
-      "A product count cannot establish whether a routine is adequate. Identify a current priority, then review your saved categories without treating category presence as proof of effectiveness.",
+      "A product count cannot establish whether a routine is adequate. Decide what matters to you now, then review your saved categories without treating category presence as proof of effectiveness.",
     h1: "Is My Skincare Routine Enough?",
     shortAnswer:
-      "A product count or a photo cannot establish whether your routine is adequate. Start with a current priority, then review what you have saved. Visage AI's Routine Check reports saved category presence; it does not determine whether products address that priority.",
+      "A product count or a photo cannot establish whether your routine is adequate. Start by deciding what matters to you now, then review what you have saved. Visage AI's Routine Check reports saved category presence; it does not determine whether products suit you or work.",
     sections: [
       {
         heading: "\"Enough\" is about coverage, not count",
@@ -68,13 +68,13 @@ export const b2cSearchPages: B2CSearchPage[] = [
         heading: "Start by naming one priority",
         paragraphs: [
           "Before you can judge whether a routine is enough, you need to know what it's supposed to be enough for. Skin priorities shift — with season, sleep, stress, and sun exposure — so the honest starting point is figuring out what actually matters today, rather than defaulting to whatever you focused on last year.",
-          "Visage AI starts with a photo-based assessment and a suggested Today's Priority based on available measurements. Limited results may require another photo. It is beauty guidance, not a medical diagnosis.",
+          "Visage AI can add one thing to look at: five readings of how your skin looks in a photo (texture, brightness, clarity, lip line and eye area), each shown from lower to higher. Higher is not better or worse, and the app does not choose a priority from your photo. It is cosmetic information, not a medical diagnosis.",
         ],
       },
       {
         heading: "Then review your saved categories separately",
         paragraphs: [
-          "Review the products you have saved and their categories. Routine Check looks for category registration in that list; the category being checked may differ from Today's Priority.",
+          "Review the products you have saved and their categories. Routine Check looks for category registration in that list. It is based only on the categories you listed.",
           "A listed category means it is registered, not that its ingredients or effects address a priority. An unlisted category is a saved-list gap, not proof that another purchase is necessary.",
         ],
       },
@@ -94,25 +94,25 @@ export const b2cSearchPages: B2CSearchPage[] = [
       {
         question: "How do I know what my current priority even is?",
         answer:
-          "Visage AI can suggest one Today's Priority from the measurements available in a photo-based assessment. It does not provide a medical diagnosis, and a suggestion is not guaranteed for every photo.",
+          "That is your call. Visage AI shows five readings from a photo, and a separate daily plan that draws on the weather, the habits you log and everyday care. It does not choose a priority from your photo, and it does not provide a medical diagnosis.",
       },
       {
         question: "What if my routine covers my priority but I still feel unsure?",
         answer:
-          "It is reasonable to pause before adding anything new. A saved product category cannot prove that a concern is addressed, and a suggested priority does not require purchasing another product.",
+          "It is reasonable to pause before adding anything new. A saved product category cannot prove that a concern is addressed, and an unlisted one does not mean you need to buy a product.",
       },
     ],
     hypothesis: "H4",
     cta: {
-      heading: "Start with a suggested priority",
-      body: "Take a photo for a suggested priority, then separately review saved product categories. Routine Check does not establish ingredient compatibility or product effectiveness.",
+      heading: "Start with one photo",
+      body: "Take a photo to see five plain readings of how your skin looks, then separately review saved product categories. Routine Check does not establish ingredient compatibility or product effectiveness.",
       label: "Explore Visage AI",
     },
     image: {
-      src: "/images/app-landing/496/todays-priority.png",
-      width: 1086,
-      height: 660,
-      alt: "Captured Today's Priority capture showing a suggested Age-Defying Glow priority",
+      src: "/images/app-landing/411/report-readings.png",
+      width: 1206,
+      height: 1490,
+      alt: "App report with sample data: five readings from lower to higher, with the earlier values beside them",
     },
     relatedSlugs: [
       "do-i-need-another-skincare-product",
@@ -147,7 +147,7 @@ export const b2cSearchPages: B2CSearchPage[] = [
         heading: "Question 2: Does something you already use cover that role?",
         paragraphs: [
           "This is the step most people skip. Review your current products and ask whether one might serve that role, based on its intended use and your own experience. That can inform your decision, but a saved product or category alone cannot establish that the gap is closed.",
-          "Visage AI's Routine Check checks whether a category is registered in the products you saved. That category may differ from Today's Priority; it does not evaluate whether products cover the priority.",
+          "Visage AI's Routine Check checks whether a category is registered in the products you saved. It does not check whether a product suits you or works.",
         ],
       },
       {
@@ -159,14 +159,14 @@ export const b2cSearchPages: B2CSearchPage[] = [
       {
         heading: "What a photo can add to the decision",
         paragraphs: [
-          "If you are unsure what to focus on, Visage AI can suggest one Today's Priority from available photo-based measurements. Results depend on the photo and available measurements; this is non-medical beauty guidance, not a diagnosis or a product prescription.",
-          "You can then separately review the categories you registered in My Routine. A saved category does not prove actual product use, ingredient compatibility, or whether that product addresses the priority. The decision to keep, change, or buy a product remains yours.",
+          "Visage AI can show how your skin looks in one photo, as five readings from lower to higher. Higher is not better or worse, and light, angle, focus and makeup can change the values. This is cosmetic information, not a diagnosis or a product prescription.",
+          "You can then separately review the categories you registered in My Routine. A saved category does not prove actual product use, ingredient compatibility, or whether that product does what you want. The decision to keep, change, or buy a product remains yours.",
         ],
       },
       {
         heading: "You may not need another product",
         paragraphs: [
-          "If you decide your current products meet your goals, buying more is optional. Review their intended uses and your own experience; a saved product category or photo suggestion cannot establish whether a concern is addressed.",
+          "If you decide your current products meet your goals, buying more is optional. Review their intended uses and your own experience; a saved product category or a photo reading cannot establish whether a concern is addressed.",
         ],
       },
     ],
@@ -189,15 +189,15 @@ export const b2cSearchPages: B2CSearchPage[] = [
     ],
     hypothesis: "H2",
     cta: {
-      heading: "See what one photo can help you focus on",
-      body: "Explore the free iPhone app: a photo can suggest a priority when measurements allow, and Routine Check separately shows saved product categories. Neither step confirms that a purchase is needed.",
+      heading: "See how your skin looks in one photo",
+      body: "Explore the free iPhone app: a photo gives you five readings of how your skin looks, and Routine Check separately shows saved product categories. Neither step confirms that a purchase is needed.",
       label: "Explore Visage AI",
     },
     image: {
-      src: "/images/app-landing/496/routine-check.png",
-      width: 1080,
-      height: 970,
-      alt: "Captured Routine Check share card: Cleanser not listed in My Routine; category presence only",
+      src: "/images/app-landing/411/action-plan-routine.png",
+      width: 1206,
+      height: 1310,
+      alt: "App screen with sample data: a daily action plan, and My Routine described as a list of the products you use",
     },
     relatedSlugs: [
       "is-my-skincare-routine-enough",
@@ -238,7 +238,7 @@ export const b2cSearchPages: B2CSearchPage[] = [
       {
         heading: "Keep what maps to a current priority",
         paragraphs: [
-          "Review the purpose of each product yourself rather than treating a suggested priority as a reason to stop everything else. Routine Check does not determine whether a product is needed, should be paused or addresses Today's Priority.",
+          "Review the purpose of each product yourself rather than treating any single suggestion as a reason to stop everything else. Routine Check does not determine whether a product is needed, should be paused or works for you.",
           "This is a routine check, not a skin diagnosis — the goal is clarity about what each step is for, not judgments about skin health or conditions.",
         ],
       },
@@ -263,14 +263,14 @@ export const b2cSearchPages: B2CSearchPage[] = [
     hypothesis: "H4",
     cta: {
       heading: "See what you have saved",
-      body: "Start with a photo-based assessment and a suggested priority, then review the products you have saved in My Routine. Category registration does not prove duplication or effectiveness.",
+      body: "Start with five readings from one photo, then review the products you have saved in My Routine. Category registration does not prove duplication or effectiveness.",
       label: "Explore Visage AI",
     },
     image: {
-      src: "/images/app-landing/496/routine-check.png",
-      width: 1080,
-      height: 970,
-      alt: "Captured Routine Check share card showing saved category registration, not the My Routine editor",
+      src: "/images/app-landing/411/action-plan-routine.png",
+      width: 1206,
+      height: 1310,
+      alt: "App screen with sample data: a daily action plan, and My Routine described as a list of the products you use",
     },
     relatedSlugs: [
       "is-my-skincare-routine-too-complicated",
@@ -304,7 +304,7 @@ export const b2cSearchPages: B2CSearchPage[] = [
         heading: "Sign 2: You can't say what changed",
         paragraphs: [
           "If you added or removed something recently and can't clearly connect it to a specific reason or a specific result, that's a sign the routine has outpaced your ability to track it. This isn't about diagnosing a reaction — it's simply about whether the routine is legible to you.",
-          "Skin Journey in Visage AI compares available measured results across saved analyses. Those differences do not establish which product caused a change, or whether skin improved.",
+          "Skin Journey in Visage AI follows one reading at a time across your saved results. Differences between them do not establish which product caused a change, or whether skin improved.",
         ],
       },
       {
@@ -340,14 +340,14 @@ export const b2cSearchPages: B2CSearchPage[] = [
     hypothesis: "H4",
     cta: {
       heading: "Get a clear read on what you're actually using",
-      body: "See a photo-based suggested priority, then separately review your saved routine. Routine Check reports category registration, not whether the whole routine is adequate.",
+      body: "See five readings from one photo, then separately review your saved routine. Routine Check reports category registration, not whether the whole routine is adequate.",
       label: "Explore Visage AI",
     },
     image: {
-      src: "/images/app-landing/496/routine-check.png",
-      width: 1080,
-      height: 970,
-      alt: "Captured Routine Check share card showing saved category registration, not the My Routine editor",
+      src: "/images/app-landing/411/action-plan-routine.png",
+      width: 1206,
+      height: 1310,
+      alt: "App screen with sample data: a daily action plan, and My Routine described as a list of the products you use",
     },
     relatedSlugs: [
       "how-to-simplify-skincare-routine",
@@ -381,7 +381,7 @@ export const b2cSearchPages: B2CSearchPage[] = [
         heading: "Attach dates and routine context, not just images",
         paragraphs: [
           "A photo alone doesn't tell you why anything changed. What makes a comparison useful is knowing when it was taken and what your routine looked like at that point — otherwise, even a real change is hard to attribute to anything.",
-          "Skin Journey in Visage AI compares a saved baseline with later available measured results. It does not establish product causation or automatically reconstruct what your routine was at each analysis; keep any routine-change notes separately.",
+          "Skin Journey in Visage AI lets you pick one reading and follow it across your saved results. Higher is not better or worse. It does not establish product causation or automatically reconstruct what your routine was at each analysis; keep any routine-change notes separately.",
         ],
       },
       {
@@ -400,7 +400,7 @@ export const b2cSearchPages: B2CSearchPage[] = [
       {
         question: "Does Visage AI guarantee visible improvement over time?",
         answer:
-          "No — it shows measured results across your check-ins so you can see what actually changed, without promising a specific outcome.",
+          "No — it shows the values from each check-in so you can see how they differ. Light, angle, focus and makeup can change them, so a difference does not prove that skin has improved.",
       },
       {
         question: "What if my routine changed between two check-ins?",
@@ -410,15 +410,15 @@ export const b2cSearchPages: B2CSearchPage[] = [
     ],
     hypothesis: "H3",
     cta: {
-      heading: "Start with a photo-based assessment",
-      body: "Start with a photo for a suggested priority based on available measurements. Return later to compare saved measurements in Skin Journey; a difference is not proof of improvement.",
+      heading: "Start with one photo",
+      body: "Start with a photo and five readings of how your skin looks. Return later to follow a reading in Skin Journey; a difference is not proof of improvement.",
       label: "Explore Visage AI",
     },
     image: {
-      src: "/images/app-landing/496/skin-journey.png",
-      width: 1146,
-      height: 2355,
-      alt: "Captured Skin Journey comparison: 47 to 47, with no measurable score change",
+      src: "/images/app-landing/411/skin-journey.png",
+      width: 1206,
+      height: 1830,
+      alt: "Skin Journey with sample data: texture at 66 on Dec 22 and 71 on Jan 19, with a note that higher is not better or worse",
     },
     relatedSlugs: [
       "is-my-skincare-routine-enough",
@@ -474,7 +474,7 @@ export const b2cSearchPages: B2CSearchPage[] = [
       {
         question: "What if I don't know what's actually in my current routine?",
         answer:
-          "My Routine holds the products you save, so keep it up to date yourself. It does not verify actual use. Routine Check checks whether a saved category is listed, not whether products address a priority.",
+          "My Routine holds the products you save, so keep it up to date yourself. It does not verify actual use. Routine Check reports category presence only: whether a saved category is listed, not whether products suit you or work.",
       },
       {
         question: "Can this checklist replace advice from a dermatologist?",
@@ -485,14 +485,14 @@ export const b2cSearchPages: B2CSearchPage[] = [
     hypothesis: "H2",
     cta: {
       heading: "Run the checklist against your real routine",
-      body: "Start with a photo and a suggested priority, then separately review saved categories. Routine Check does not evaluate products against Today's Priority or determine a purchase need.",
+      body: "Start with five readings from one photo, then separately review saved categories. Routine Check does not evaluate your products or determine a purchase need.",
       label: "Explore Visage AI",
     },
     image: {
-      src: "/images/app-landing/496/routine-check.png",
-      width: 1080,
-      height: 970,
-      alt: "Captured Routine Check share card: Cleanser not listed in My Routine; category presence only",
+      src: "/images/app-landing/411/action-plan-routine.png",
+      width: 1206,
+      height: 1310,
+      alt: "App screen with sample data: a daily action plan, and My Routine described as a list of the products you use",
     },
     relatedSlugs: [
       "do-i-need-another-skincare-product",

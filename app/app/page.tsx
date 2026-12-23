@@ -8,9 +8,10 @@ import messages from "@/messages/en.json";
 
 const copy = messages.landing.consumerApp;
 
-// Keep the production App Store attribution parameters unchanged.
+// The regular product page. The custom page (ppid) still shows pre-4.11.0
+// screens. pt and ct are unchanged, so App Store campaign reports continue.
 const APP_STORE_URL =
-  "https://apps.apple.com/app/visage-ai-skin-advisor/id6748892785?ppid=2e97fead-211e-4219-a353-5ec1246b3730&pt=127999842&ct=owned-web-pvf-oct26&mt=8";
+  "https://apps.apple.com/app/visage-ai-skin-advisor/id6748892785?pt=127999842&ct=owned-web-pvf-oct26&mt=8";
 
 const serif = { fontFamily: "'Iowan Old Style', 'Baskerville', Georgia, serif" };
 
@@ -62,9 +63,9 @@ export default function AppLandingPage() {
         <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-y-2 px-5 pb-6 pt-3 sm:gap-y-5 sm:px-10 sm:pb-14 sm:pt-9 lg:min-h-[680px] lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:items-center lg:gap-x-16 lg:px-14 lg:py-16">
           <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <h1 id="hero-title" className="text-[clamp(2.4rem,10.25vw,3.1rem)] font-normal leading-[1.015] tracking-[-0.045em] text-[#26231f] lg:text-[clamp(4rem,5.35vw,5.5rem)]" style={serif}>
-              Not sure what <span className="block">to focus on?</span>
+              See how your skin <span className="block">looks in one photo.</span>
             </h1>
-            <p className="mt-2 text-[15px] leading-[1.4] text-[#5d5850] sm:mt-5 sm:text-[19px]">One photo. One suggested priority.</p>
+            <p className="mt-2 text-[15px] leading-[1.4] text-[#5d5850] sm:mt-5 sm:text-[19px]">Five plain readings, next to your earlier records.</p>
             <figure className="relative mt-3 aspect-[3.1] w-full overflow-hidden bg-[#e6d8c8] sm:mt-8 lg:max-w-[530px]">
               <Image
                 src="/images/app-landing/496/photo-input-still-life.webp"
@@ -84,23 +85,23 @@ export default function AppLandingPage() {
 
           <figure className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">
             <figcaption className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-[11px] text-[#645d54] sm:mb-3 sm:text-[12px]">
-              <span>02 / Suggested priority</span>
-              <span>Example result · yours may differ</span>
+              <span>02 / Your report</span>
+              <span>Example with sample data · yours will differ</span>
             </figcaption>
             <Image
-              src="/images/app-landing/496/todays-priority.png"
-              width={1086}
-              height={660}
+              src="/images/app-landing/411/report-readings.png"
+              width={1206}
+              height={1490}
               priority
               sizes="(min-width: 1024px) 47vw, (min-width: 640px) 560px, calc(100vw - 40px)"
-              alt="Official app example: Today's Priority suggests Age-Defying Glow. Results vary when usable photo measurements are available."
-              className="block h-auto w-full rounded-[16px] sm:rounded-[22px]"
+              alt="App report with sample data: texture, brightness, clarity, lip line and eye area, each from lower to higher, with the earlier values beside them."
+              className="mx-auto block h-auto w-full max-w-[520px] rounded-[16px] sm:rounded-[22px]"
             />
           </figure>
 
           <div className="flex flex-col items-start gap-0 lg:col-start-1 lg:row-start-2 lg:self-start">
             <AppStoreLink from="hero" />
-            <p className="max-w-[410px] text-[12px] leading-[1.4] text-[#67615a] sm:mt-1 sm:text-[13px]">Suggested when usable photo measurements are available. Cosmetic guidance only. Not a medical diagnosis.</p>
+            <p className="max-w-[410px] text-[12px] leading-[1.4] text-[#67615a] sm:mt-1 sm:text-[13px]">Higher is not better or worse. Light, angle, focus and makeup can change the values. Cosmetic information only. Not a medical diagnosis.</p>
           </div>
         </div>
       </section>
@@ -109,18 +110,18 @@ export default function AppLandingPage() {
         <div className="mx-auto grid max-w-[1280px] items-center gap-7 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-x-20 lg:px-14">
           <figure className="mx-auto w-full max-w-[420px]">
             <Image
-              src="/images/app-landing/496/routine-check.png"
-              width={1080}
-              height={970}
+              src="/images/app-landing/411/action-plan-routine.png"
+              width={1206}
+              height={1310}
               sizes="(min-width: 1024px) 420px, calc(100vw - 40px)"
-              alt="Actual Routine Check example showing saved product-category presence, not product suitability or effectiveness."
+              alt="App screen with sample data: a daily action plan with one item done and one skipped, and My Routine, a list of the products you use."
               className="block h-auto w-full"
             />
           </figure>
           <div className="lg:row-start-1 lg:col-start-2">
-            <Eyebrow>03 / Routine Check</Eyebrow>
-            <h2 className="mt-4 text-[clamp(2.35rem,5vw,4.8rem)] font-normal leading-[1.06] tracking-[-0.04em]" style={serif}>See what you have.</h2>
-            <p className="mt-5 max-w-[440px] text-[14px] leading-[1.75] text-[#615b54] sm:text-[16px]">Your saved product categories, at a glance. Not proof of use, suitability, effectiveness or routine adequacy.</p>
+            <Eyebrow>03 / Daily care and My Routine</Eyebrow>
+            <h2 className="mt-4 text-[clamp(2.35rem,5vw,4.8rem)] font-normal leading-[1.06] tracking-[-0.04em]" style={serif}>Keep the day simple.</h2>
+            <p className="mt-5 max-w-[440px] text-[14px] leading-[1.75] text-[#615b54] sm:text-[16px]">The daily plan draws on the weather, the habits you log and everyday care, not on your photo readings. My Routine lists the products you use. It does not check whether they suit you or work.</p>
             <p className="mt-4 text-[13px] text-[#615b54]">Buying more is always optional.</p>
           </div>
         </div>
@@ -131,15 +132,15 @@ export default function AppLandingPage() {
           <div className="w-full max-w-[520px]">
             <Eyebrow>04 / Skin Journey</Eyebrow>
             <h2 id="journey-title" className="mt-4 text-[clamp(2.35rem,5vw,4.8rem)] font-normal leading-[1.06] tracking-[-0.04em]" style={serif}>Look back, with context.</h2>
-            <p className="mt-5 max-w-[480px] text-[14px] leading-[1.75] text-[#615b54] sm:text-[16px]">Compare available measurements over time. Changes are not proof of skin improvement or a product&apos;s effect.</p>
+            <p className="mt-5 max-w-[480px] text-[14px] leading-[1.75] text-[#615b54] sm:text-[16px]">Pick a reading and follow your own record. Changes are not proof of skin improvement or a product&apos;s effect.</p>
           </div>
           <figure className="w-[185px] shrink-0 sm:w-[230px]">
             <Image
-              src="/images/app-landing/496/skin-journey.png"
-              width={1146}
-              height={2355}
+              src="/images/app-landing/411/skin-journey.png"
+              width={1206}
+              height={1830}
               sizes="230px"
-              alt="Actual Skin Journey example with identical earlier and later scores of 47, not a claim of improvement."
+              alt="Skin Journey with sample data: texture at 66 on Dec 22 and 71 on Jan 19, with a note that higher is not better or worse."
               className="h-auto w-full"
             />
           </figure>
@@ -149,7 +150,7 @@ export default function AppLandingPage() {
       <section id="get-app" aria-labelledby="cta-title" className="bg-[#292b28]">
         <div className="mx-auto max-w-[840px] px-5 py-16 text-center sm:px-10 sm:py-24">
           <h2 id="cta-title" className="text-[clamp(2.8rem,6vw,5rem)] font-normal leading-[1.07] tracking-[-0.04em] text-[#f6f1e9]" style={serif}>Start with a photo.</h2>
-          <p className="mt-3 text-[15px] text-[#d3c9bd] sm:text-[17px]">One possible priority. Your choice.</p>
+          <p className="mt-3 text-[15px] text-[#d3c9bd] sm:text-[17px]">Five readings. No overall score.</p>
           <div className="mt-5"><AppStoreLink from="closing" inverse /></div>
           <p className="mt-1 text-[12px] text-[#c6beb2]">{copy.freeLabel} · No forced purchase</p>
         </div>
