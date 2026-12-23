@@ -99,6 +99,8 @@ const enCopy: PrivacyCopy = {
         'After you share a record, the terms and privacy policy of the service you chose apply. We cannot see or delete that copy.',
         'Skin analysis runs on your device and does not use cloud AI.',
         'Nearby places are chosen by our own server, without a third-party AI model.',
+        'If you add our Visage AI plugin to an AI assistant, the assistant can ask our website general questions about photo readings. It sends only choices from fixed lists, such as "Texture" or "the photo is darker". It is not meant to send your photo, values, dates or messages, and anything outside those lists is refused.',
+        'We use those choices only to answer. We do not save them, link them to a person or an app account, or pass them on. Vercel, which hosts this website, keeps technical request logs, such as the time and network address, for a limited time. To stop, remove the plugin from your assistant.',
       ],
     },
     {
@@ -207,6 +209,8 @@ const jaCopy: PrivacyCopy = {
         '共有した後の記録には、選んだサービスの規約とプライバシーポリシーが適用されます。当社がその控えを見たり、削除したりすることはできません。',
         '肌の分析は端末内で行い、クラウドのAIは使いません。',
         '近くのお店や施設は当社のサーバーで選び、第三者のAIモデルは使いません。',
+        'AIアシスタントにVisage AIのプラグインを追加すると、アシスタントが、写真の測定項目に関する一般的な質問を当社のウェブサイトに送ることがあります。送るのは「なめらかさ」「写真が暗い」など、決まった一覧から選んだ項目だけです。写真、測定値、日付、会話の内容を送る仕組みではなく、一覧にない内容は受け付けません。',
+        '選ばれた項目は、回答のためだけに使います。保存、個人やアプリのアカウントとの紐付け、第三者への提供はしません。このウェブサイトをホスティングするVercelには、日時やネットワークアドレスなどの技術的なアクセス記録が一定期間残ります。利用をやめるには、アシスタントからプラグインを削除してください。',
       ],
     },
     {
