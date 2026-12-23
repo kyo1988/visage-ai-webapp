@@ -7,7 +7,7 @@ import Link from 'next/link';
 
 export default function ContactPage() {
     const CONTACT_EMAIL = 'kyoharada@visageaiconsulting.com';
-    const PRIVACY_EMAIL = 'privacy@visageaiconsulting.com';
+    const PRIVACY_EMAIL = 'kyoharada@visageaiconsulting.com';
 
     return (
         <main className="flex min-h-screen flex-col items-center justify-center p-8 bg-gray-50 text-gray-800 font-sans">

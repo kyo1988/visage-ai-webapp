@@ -18,7 +18,7 @@ export default function DSRPage() {
     const [submitted, setSubmitted] = useState(false);
     const [copied, setCopied] = useState(false);
 
-    const CONTACT_EMAIL = 'privacy@visageaiconsulting.com';
+    const CONTACT_EMAIL = 'kyoharada@visageaiconsulting.com';
 
     const getSubject = () => {
         const typeLabels: Record<RequestType, string> = {

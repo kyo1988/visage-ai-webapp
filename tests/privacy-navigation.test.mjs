@@ -109,6 +109,13 @@ test('No page can load Meta Pixel, with or without consent', () => {
   assert.match(policy, /Meta Pixelを使いません/);
 });
 
+test('Every page gives the same privacy contact as the app and the policy', () => {
+  for (const file of ['app/[locale]/privacy/page.tsx', 'app/[locale]/contact/page.tsx', 'app/[locale]/dsr/page.tsx']) {
+    assert.match(read(file), /kyoharada@visageaiconsulting\.com/, file);
+    assert.doesNotMatch(read(file), /privacy@visageaiconsulting\.com/, file);
+  }
+});
+
 test('Privacy returns to the original B2C /app route in both locales without modifying copy', () => {
   const privacy = component('app/[locale]/privacy/page.tsx', '/en/privacy').default;
   for (const locale of ['en', 'ja']) {
