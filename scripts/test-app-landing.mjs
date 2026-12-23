@@ -42,9 +42,14 @@ test('the page says what the app is, in the same words as its structured data', 
   assert.match(all, /says it has not compared them and gives the reason/);
   assert.match(all, /cannot tell whether the light was the same/);
   assert.match(all, /higher is not better or worse/);
-  assert.doesNotMatch(all, /improve|diagnos|treat|best|accurate|ChatGPT|Siri/i);
+  assert.doesNotMatch(all, /improve|diagnos|treat|best|accurate|ChatGPT|Gemini|Claude/i);
+  // What sharing does and does not do (app 4.12.0 and later).
+  assert.match(all, /your photo is not included/);
+  assert.match(all, /does not send it for you/);
+  assert.match(all, /if you turn that on in Settings/);
   const layout = read('app/app/layout.tsx');
   assert.match(layout, /application\/ld\+json/);
+  assert.match(layout, /appArgument: `\$\{base\}\/app`/);
   assert.doesNotMatch(layout, /aggregateRating|review/i);
   assert.ok(destination.startsWith(facts.APP_FACTS.storeUrl));
 });
