@@ -95,7 +95,7 @@ const enCopy: PrivacyCopy = {
       title: '9. Third-Party AI Services',
       bullets: [
         'We do NOT send user data to OpenAI, Anthropic, Google Gemini, or any other third-party AI service.',
-        'You can choose to share a photo record yourself. The app first shows everything that will be shared: the readings, the photo date, earlier readings, and whether they can be compared. It then goes to the app you choose, such as an AI assistant. It does not include your photo, user ID, estimated age or location.',
+        'You can choose to share a photo record yourself. The app first shows everything that will be shared: the readings, the photo dates, earlier readings, and whether they can be compared. It then goes to the app you choose, such as an AI assistant. It does not include your photo, user ID, estimated age or location.',
         'After you share a record, the terms and privacy policy of the service you chose apply. We cannot see or delete that copy.',
         'Skin analysis runs on your device and does not use cloud AI.',
         'Nearby places are chosen by our own server, without a third-party AI model.',
@@ -203,7 +203,7 @@ const jaCopy: PrivacyCopy = {
       title: '9. 第三者AIサービスへの送信',
       bullets: [
         'OpenAI、Anthropic、Google Gemini、その他の第三者AIサービスへユーザーデータを送信しません。',
-        '写真の記録は、ご自身の操作で共有できます。渡す前に、共有する内容（測定値、撮影日、前回の値、比べられるかどうか）をすべて表示し、AIアシスタントなど、ご自身が選んだアプリに渡します。写真、ユーザーID、推定年齢、位置情報は含みません。',
+        '写真の記録は、ご自身の操作で共有できます。渡す前に、共有する内容（測定値、撮影日、以前の値、比べられるかどうか）をすべて表示し、AIアシスタントなど、ご自身が選んだアプリに渡します。写真、ユーザーID、推定年齢、位置情報は含みません。',
         '共有した後の記録には、選んだサービスの規約とプライバシーポリシーが適用されます。当社がその控えを見たり、削除したりすることはできません。',
         '肌の分析は端末内で行い、クラウドのAIは使いません。',
         '近くのお店や施設は当社のサーバーで選び、第三者のAIモデルは使いません。',
