@@ -18,10 +18,13 @@
       <div class="badge">Emergency backup content</div>
       <p>This page is a static fallback for temporary publication continuity.</p>
       <div class="card">
-        <strong>On-device processing:</strong> Core skin analysis and Deep Skin visualization are processed on-device (Core Image, Metal, Vision).
+        <strong>On-device analysis:</strong> Your photo is analysed on your device. We do not upload face photos as part of the analysis.
       </div>
       <div class="card">
-        <strong>First-party backend:</strong> Data is sent only to <code>visage-ai-api.vercel.app</code>, operated by Faceless (Visage AI).
+        <strong>What is sent:</strong> Readings and other records are saved under an anonymous user ID in Firebase (Google Cloud) and sent to our server, <code>visage-ai-api.vercel.app</code>, operated by Faceless (Visage AI). If you allow location, it is used for weather and nearby places. Weather, map, analytics and crash-report services also receive data they need.
+      </div>
+      <div class="card">
+        <strong>Deletion:</strong> Uninstalling the app does not delete cloud records. To have them deleted, email <a href="mailto:kyoharada@visageaiconsulting.com">kyoharada@visageaiconsulting.com</a>.
       </div>
       <div class="card">
         <strong>No third-party AI transmission:</strong> We do not send user data to OpenAI, Anthropic, Gemini, or other third-party AI providers.

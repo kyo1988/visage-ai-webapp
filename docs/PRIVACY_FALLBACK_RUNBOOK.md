@@ -40,5 +40,5 @@ Human/infra action is still required to:
 
 - [ ] `https://.../compliance/privacy-fallback-en.html` loads
 - [ ] `https://.../compliance/privacy-fallback-ja.html` loads
-- [ ] both pages contain on-device / first-party / no-third-party-AI statements
-- [ ] canonical backend domain shown as `api.visageaiconsulting.com`
+- [ ] both pages contain on-device / what-is-sent / deletion / no-third-party-AI statements
+- [ ] canonical backend domain shown as `visage-ai-api.vercel.app`

@@ -41,9 +41,9 @@ async function privacy(width,height,locale){
       return r.width>=24 && r.height>=24 && r.top>=0 && r.top<innerHeight;
     }));
     assert.ok(await page.getByText(locale==='ja'?
-      '最終更新日: 2026年11月1日':'Last Updated: November 1, 2026').isVisible());
+      '最終更新日: 2026年12月23日':'Last Updated: December 23, 2026').isVisible());
     const body=await page.locator('body').innerText();
-    assert.ok(body.includes(locale==='ja'?'データ処理':'on-device'));
+    assert.ok(body.includes(locale==='ja'?'端末内':'on your device'));
     await page.screenshot({path:dest+'/'+locale+'_'+width+'.png'});
     await link.focus();
     assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute('href')),'/app');

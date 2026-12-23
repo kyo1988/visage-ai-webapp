@@ -18,10 +18,13 @@
       <div class="badge">緊急時バックアップ用コンテンツ</div>
       <p>このページは、公開継続性確保のための静的フォールバックです。</p>
       <div class="card">
-        <strong>端末内処理:</strong> 肌解析および Deep Skin 可視化は端末内（Core Image / Metal / Vision）で処理されます。
+        <strong>端末内での分析:</strong> 写真は端末内で分析します。分析のために顔写真をアップロードすることはありません。
       </div>
       <div class="card">
-        <strong>自社バックエンド:</strong> 送信先は Faceless（Visage AI）が運営する <code>visage-ai-api.vercel.app</code> のみです。
+        <strong>送信する情報:</strong> 測定値などの記録は、匿名のユーザーIDに紐付けてFirebase（Google Cloud）に保存し、Faceless（Visage AI）が運営するサーバー <code>visage-ai-api.vercel.app</code> にも送信します。位置情報を許可した場合は、天気と近くのお店や施設の表示に使います。天気、地図、利用状況の分析、クラッシュ記録の各サービスにも、必要な情報が送られます。
+      </div>
+      <div class="card">
+        <strong>削除:</strong> アプリを削除しても、クラウドの記録は消えません。削除を希望する場合は <a href="mailto:kyoharada@visageaiconsulting.com">kyoharada@visageaiconsulting.com</a> へご連絡ください。
       </div>
       <div class="card">
         <strong>第三者AI送信なし:</strong> OpenAI、Anthropic、Gemini 等の第三者AIサービスへユーザーデータを送信しません。

@@ -68,6 +68,23 @@ test('other B2B routes retain their existing sales navigation and mobile CTA', (
   }
 });
 
+test('Privacy states confirmed handling and drops the claims that were wrong', () => {
+  const source = read('app/[locale]/privacy/page.tsx');
+  assert.doesNotMatch(source, /anonymized|Anonymous skin scores|匿名化された肌スコア|匿名化され、|匿名化スコア|QR-based|QR連携/);
+  assert.match(source, /They are not anonymous data/);
+  assert.match(source, /匿名化されたデータではありません/);
+  assert.match(source, /It does not delete records saved in our cloud/);
+  assert.match(source, /クラウドに保存した記録は消えません/);
+  // No retention period until one is confirmed.
+  assert.doesNotMatch(source, /30 days|30日|90 days|90日/);
+  for (const name of ['OpenWeather', 'OpenStreetMap', 'MapTiler', 'Crashlytics', 'ML Kit', 'Meta Pixel', 'Google Analytics', 'Vercel Web Analytics']) {
+    assert.ok(source.split(name).length >= 3, `${name} must appear in both languages`);
+  }
+  for (const locale of ['en', 'ja']) {
+    assert.doesNotMatch(read(`public/compliance/privacy-fallback-${locale}.html`), /sent only to|のみです/);
+  }
+});
+
 test('Privacy returns to the original B2C /app route in both locales without modifying copy', () => {
   const privacy = component('app/[locale]/privacy/page.tsx', '/en/privacy').default;
   for (const locale of ['en', 'ja']) {
@@ -75,7 +92,7 @@ test('Privacy returns to the original B2C /app route in both locales without mod
     assert.match(html, /href="\/app"/);
     assert.match(html, /focus-visible:outline/);
     assert.match(html, new RegExp(locale === 'ja' ? 'Visage AIに戻る' : 'Back to Visage AI'));
-    assert.match(html, new RegExp(locale === 'ja' ? '最終更新日: 2026年11月1日' : 'Last Updated: November 1, 2026'));
+    assert.match(html, new RegExp(locale === 'ja' ? '最終更新日: 2026年12月23日' : 'Last Updated: December 23, 2026'));
     assert.match(html, /mailto:/);
     assert.doesNotMatch(html, /Book a 20-min Demo/);
   }
