@@ -375,6 +375,7 @@ export const b2cSearchPages: B2CSearchPage[] = [
         heading: "Compare like with like",
         paragraphs: [
           "A useful comparison needs some consistency — similar conditions, a similar method, and enough time between checks for a real change to be visible. Comparing a photo from a bright morning against one from a dim evening will show lighting differences more than skin differences.",
+          "Visage AI sets two results side by side only when both were measured the same way and the photo quality matches. When they do not match, it says it has not compared them and gives the reason. It cannot tell whether the light was the same, so that part is up to you.",
         ],
       },
       {

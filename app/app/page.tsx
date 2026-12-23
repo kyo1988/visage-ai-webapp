@@ -5,6 +5,7 @@ import { track } from "@/app/lib/analytics";
 import { trackConsentedMarketingClick } from "@/components/analytics/marketingClickTracking";
 import { getCurrentUtms } from "@/app/lib/utm-capture";
 import messages from "@/messages/en.json";
+import { APP_QUESTIONS } from "@/content/app-facts";
 
 const copy = messages.landing.consumerApp;
 
@@ -144,6 +145,20 @@ export default function AppLandingPage() {
               className="h-auto w-full"
             />
           </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="questions-title" className="border-t border-[#e9e5df] bg-[#f5f1eb]">
+        <div className="mx-auto max-w-[1080px] px-5 py-14 sm:px-10 sm:py-20">
+          <h2 id="questions-title" className="text-[clamp(1.9rem,3.4vw,3rem)] font-normal leading-[1.1] tracking-[-0.03em]" style={serif}>What it does, in plain words</h2>
+          <dl className="mt-8 grid gap-x-16 gap-y-8 md:grid-cols-2">
+            {APP_QUESTIONS.map(({ question, answer }) => (
+              <div key={question}>
+                <dt className="text-[16px] font-medium leading-[1.4] text-[#292723] sm:text-[17px]">{question}</dt>
+                <dd className="mt-2 text-[14px] leading-[1.7] text-[#615b54] sm:text-[16px]">{answer}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

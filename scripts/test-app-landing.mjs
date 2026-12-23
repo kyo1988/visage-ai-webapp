@@ -25,11 +25,29 @@ function load(file, imports = {}, globals = {}) {
     module, exports: module.exports, URLSearchParams,
     process: { env: { NEXT_PUBLIC_GA_ID: 'G-QA-LOCAL-ONLY' } },
     console: { log() {}, warn() {} },
-    require: (name) => name in imports ? imports[name] : require(name),
+    require: (name) => name in imports ? imports[name] : name === '@/content/app-facts' ? facts : require(name),
     ...globals,
   }, { filename: file });
   return module.exports;
 }
+
+const facts = load('content/app-facts.ts');
+
+test('the page says what the app is, in the same words as its structured data', () => {
+  const html = renderToStaticMarkup(page());
+  for (const { question, answer } of facts.APP_QUESTIONS) {
+    assert.ok(html.includes(question)); assert.ok(html.includes(answer));
+  }
+  const all = JSON.stringify(facts);
+  assert.match(all, /says it has not compared them and gives the reason/);
+  assert.match(all, /cannot tell whether the light was the same/);
+  assert.match(all, /higher is not better or worse/);
+  assert.doesNotMatch(all, /improve|diagnos|treat|best|accurate|ChatGPT|Siri/i);
+  const layout = read('app/app/layout.tsx');
+  assert.match(layout, /application\/ld\+json/);
+  assert.doesNotMatch(layout, /aggregateRating|review/i);
+  assert.ok(destination.startsWith(facts.APP_FACTS.storeUrl));
+});
 
 function elements(node, found = []) {
   if (Array.isArray(node)) { node.forEach((child) => elements(child, found)); return found; }

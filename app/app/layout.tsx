@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import AppCookieBanner from "./AppCookieBanner";
+import { APP_FACTS } from "@/content/app-facts";
 
 const base =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.visageaiconsulting.com";
@@ -38,6 +39,21 @@ export const metadata: Metadata = {
   },
 };
 
+const APP_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: APP_FACTS.name,
+  alternateName: "Visage AI",
+  description: APP_FACTS.description,
+  operatingSystem: APP_FACTS.operatingSystem,
+  applicationCategory: "Health & Fitness",
+  identifier: APP_FACTS.appStoreId,
+  url: `${base}/app`,
+  sameAs: APP_FACTS.storeUrl,
+  downloadUrl: APP_FACTS.storeUrl,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+
 export default function AppLandingLayout({
   children,
 }: {
@@ -47,6 +63,10 @@ export default function AppLandingLayout({
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(APP_JSON_LD) }}
+      />
       {GA_ID && (
         <>
           {/* Consent Mode v2: default denied; CookieBanner updates to 'granted' on accept.
