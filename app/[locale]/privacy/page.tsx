@@ -52,7 +52,7 @@ const enCopy: PrivacyCopy = {
       bullets: [
         'The product list in My Routine, readings waiting to be sent, and a short-term copy of the weather.',
         'PDF reports. They are created on your device and leave it only if you share them.',
-        'Siri data. Siri access is off unless you turn it on.',
+        'Siri data. Siri access is off unless you turn it on. When it is on, shortcuts you run on your device can read your personal color and face balance results and your latest photo record: the readings, the date, and earlier readings. A shortcut that passes them to another app or service sends them there.',
         'Guest mode does not save analysis history to our cloud.',
       ],
     },
@@ -95,6 +95,8 @@ const enCopy: PrivacyCopy = {
       title: '9. Third-Party AI Services',
       bullets: [
         'We do NOT send user data to OpenAI, Anthropic, Google Gemini, or any other third-party AI service.',
+        'You can choose to share a photo record yourself. The app first shows everything that will be shared: the readings, the photo date, earlier readings, and whether they can be compared. It then goes to the app you choose, such as an AI assistant. It does not include your photo, user ID, estimated age or location.',
+        'After you share a record, the terms and privacy policy of the service you chose apply. We cannot see or delete that copy.',
         'Skin analysis runs on your device and does not use cloud AI.',
         'Nearby places are chosen by our own server, without a third-party AI model.',
       ],
@@ -158,7 +160,7 @@ const jaCopy: PrivacyCopy = {
       bullets: [
         'My Routineの商品一覧、送信待ちの測定値、天気の一時的な控え。',
         'PDFレポート。端末内で作成し、ご自身で共有しない限り外部に出ません。',
-        'Siri用のデータ。Siriとの連携は、ご自身でオンにしない限りオフです。',
+        'Siri用のデータ。Siriとの連携は、ご自身でオンにしない限りオフです。オンにすると、ご自身が実行するショートカットが、パーソナルカラーと顔のバランスの結果、最新の写真の記録（測定値、撮影日、前回の値）を端末内で読み取れます。ショートカットで別のアプリやサービスに渡すと、その内容は渡した先に送られます。',
         'ゲストモードでは、分析の履歴を当社のクラウドに保存しません。',
       ],
     },
@@ -201,6 +203,8 @@ const jaCopy: PrivacyCopy = {
       title: '9. 第三者AIサービスへの送信',
       bullets: [
         'OpenAI、Anthropic、Google Gemini、その他の第三者AIサービスへユーザーデータを送信しません。',
+        '写真の記録は、ご自身の操作で共有できます。渡す前に、共有する内容（測定値、撮影日、前回の値、比べられるかどうか）をすべて表示し、AIアシスタントなど、ご自身が選んだアプリに渡します。写真、ユーザーID、推定年齢、位置情報は含みません。',
+        '共有した後の記録には、選んだサービスの規約とプライバシーポリシーが適用されます。当社がその控えを見たり、削除したりすることはできません。',
         '肌の分析は端末内で行い、クラウドのAIは使いません。',
         '近くのお店や施設は当社のサーバーで選び、第三者のAIモデルは使いません。',
       ],

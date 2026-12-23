@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["292F37F8WL.com.example.visageAiMvp"],
+        "components": [{ "/": "/app" }, { "/": "/app/" }]
+      }
+    ]
+  }
+}
