@@ -92,7 +92,6 @@ npm run test-email
 # Required for email functionality
 NEXT_PUBLIC_SITE_URL=your-site-url
 NEXT_PUBLIC_GA_ID=your-ga-id
-NEXT_PUBLIC_META_PIXEL_ID=your-meta-pixel-id
 EMAIL_USER=your-email@gmail.com
 EMAIL_APP_PASSWORD=your-app-password
 EMAIL_FROM_NAME=Visage AI Consulting
@@ -120,18 +119,9 @@ This check fails if active source reintroduces:
 - Canonical recommendation routes are `/api/v2/recommendations`, `/api/v2/demo`, and `/api/v2/demo/rate-limit`.
 - Backend may retain hidden legacy aliases for compatibility (`/api/v2/crystalai/*`), but webapp callers must use canonical routes.
 
-### Meta Pixel (PageView)
-- Pixel ID is read from `NEXT_PUBLIC_META_PIXEL_ID`.
-- Pixel is embedded in `app/[locale]/layout.tsx` via `next/script` (`meta-pixel-base`).
-- `noscript` fallback image is rendered in the same layout body.
-- Client-side route changes (App Router navigation) are tracked by `app/meta-pixel-listener.tsx`.
-- Pixel is enabled only when `VERCEL_ENV=production` and `NEXT_PUBLIC_META_PIXEL_ID` is set.
-- Therefore, local development and Vercel preview deployments do not emit Meta events.
-
-#### How to verify in Meta Events Manager (Test Events)
-1. Open Meta Events Manager > your Pixel > **Test Events**.
-2. Open the production LP in a new browser tab and navigate across `/ja` or `/en` pages.
-3. Confirm `PageView` appears for the initial load and subsequent route changes.
+### Meta Pixel
+Removed on 2026-12-23. No page loads it, whatever `NEXT_PUBLIC_META_PIXEL_ID` is set to.
+Bringing it back needs the Product Owner's approval, consent control and a privacy policy update.
 
 ## Learn More
 

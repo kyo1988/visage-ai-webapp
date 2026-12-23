@@ -85,6 +85,20 @@ test('Privacy states confirmed handling and drops the claims that were wrong', (
   }
 });
 
+test('No page can load Meta Pixel, with or without consent', () => {
+  const files = ['app', 'components', 'content', 'lib', 'messages', 'pages', 'public']
+    .flatMap((dir) => fs.readdirSync(path.join(root, dir), { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile() && /\.(tsx?|jsx?|mjs|json|html|md)$/.test(entry.name))
+      .map((entry) => path.relative(root, path.join(entry.parentPath ?? entry.path, entry.name))));
+  assert.ok(files.length > 100);
+  for (const file of files) {
+    assert.doesNotMatch(read(file), /fbq|fbevents|connect\.facebook|facebook\.com\/tr|META_PIXEL/, file);
+  }
+  const policy = read('app/[locale]/privacy/page.tsx');
+  assert.match(policy, /This website does not use Meta Pixel/);
+  assert.match(policy, /Meta Pixelを使いません/);
+});
+
 test('Privacy returns to the original B2C /app route in both locales without modifying copy', () => {
   const privacy = component('app/[locale]/privacy/page.tsx', '/en/privacy').default;
   for (const locale of ['en', 'ja']) {

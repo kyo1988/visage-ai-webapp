@@ -76,7 +76,7 @@ const enCopy: PrivacyCopy = {
       bullets: [
         'Google Analytics loads on our web pages. Until you accept, it does not set analytics cookies, but Google can still receive basic signals such as your browser type and IP address.',
         'Vercel Web Analytics is cookieless and runs only on /app and the English guides (/learn), only after you accept the updated prompt. We remove URL query strings and fragments before anything is sent. An earlier Google Analytics choice does not turn it on.',
-        'Meta Pixel loads on pages whose address starts with /en or /ja, including this page, contact, data requests and the Japanese guides. It tells Meta that the page was viewed. It is not controlled by the cookie prompt. It is not used on /app or on the English guides (/learn).',
+        'This website does not use Meta Pixel.',
         'We do not send photos, readings or app records through these website tools.',
         'You can clear your choice in your browser settings for this site.',
       ],
@@ -86,7 +86,7 @@ const enCopy: PrivacyCopy = {
       bullets: [
         'Firebase and Google Cloud: sign-in, database, server functions, app settings, analytics and crash reports.',
         'Vercel: hosting for this website and for our server (visage-ai-api.vercel.app), which is operated by Faceless (Visage AI).',
-        'Also: OpenWeather (weather), OpenStreetMap or MapTiler (maps), Google ML Kit (on-device face detection), and Google Analytics and Meta (this website).',
+        'Also: OpenWeather (weather), OpenStreetMap or MapTiler (maps), Google ML Kit (on-device face detection), and Google Analytics (this website).',
         'Links to shops and other sites open those sites, which have their own policies. When you open some links, we save a record of the click.',
       ],
     },
@@ -181,7 +181,7 @@ const jaCopy: PrivacyCopy = {
       bullets: [
         'Google Analyticsを各ページで読み込みます。同意するまで分析用のCookieは使いませんが、ブラウザーの種類やIPアドレスなどの基本的な情報がGoogleに伝わることがあります。',
         'Vercel Web AnalyticsはCookieを使わず、/appと英語のガイド（/learn）だけで、新しい確認画面で同意した後にだけ動きます。URLのクエリ文字列とフラグメントは、送信前に取り除きます。以前のGoogle Analyticsへの同意では有効になりません。',
-        'Meta Pixelを、アドレスが/enまたは/jaで始まるページ（このページ、お問い合わせ、データの開示・削除の依頼、日本語のガイドなど）で読み込み、ページが表示されたことをMetaに伝えます。Cookieの確認画面では停止できません。/appと英語のガイド（/learn）では使いません。',
+        'このウェブサイトでは、Meta Pixelを使いません。',
         'これらの仕組みで、写真、測定値、アプリの記録を送ることはありません。',
         '選択内容は、ブラウザーのサイトデータの設定から消去できます。',
       ],
@@ -191,7 +191,7 @@ const jaCopy: PrivacyCopy = {
       bullets: [
         'FirebaseとGoogle Cloud: ログイン、データベース、サーバー機能、アプリの設定、利用状況の分析、クラッシュの記録。',
         'Vercel: このウェブサイトと、Faceless（Visage AI）が運営するサーバー（visage-ai-api.vercel.app）のホスティング。',
-        'そのほか: OpenWeather（天気）、OpenStreetMapまたはMapTiler（地図）、Google ML Kit（端末内での顔の検出）、Google AnalyticsとMeta（このウェブサイト）。',
+        'そのほか: OpenWeather（天気）、OpenStreetMapまたはMapTiler（地図）、Google ML Kit（端末内での顔の検出）、Google Analytics（このウェブサイト）。',
         'お店などへのリンクを開くと、外部のサイトに移動します。移動先には、それぞれのプライバシーポリシーがあります。一部のリンクでは、開いたことを記録します。',
       ],
     },
