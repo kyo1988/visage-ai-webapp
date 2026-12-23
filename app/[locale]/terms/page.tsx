@@ -7,7 +7,7 @@ const en: Copy = {
   sections: [
     {
       title: '1. What This Covers',
-      body: 'These terms cover the Visage AI plugin for AI assistants and the public service it uses on this website. Faceless (Visage AI) provides both, free of charge. The iPhone app has its own terms on the App Store.',
+      body: 'These terms cover the Visage AI plugin for AI assistants and the public service it uses on this website. Visage AI Consulting provides both, free of charge. The iPhone app has its own terms on the App Store.',
     },
     {
       title: '2. What It Does',
@@ -43,7 +43,7 @@ const ja: Copy = {
   sections: [
     {
       title: '1. 対象',
-      body: 'この規約は、AIアシスタント向けのVisage AIプラグインと、それがこのウェブサイト上で使う公開サービスに適用します。どちらもFaceless（Visage AI）が無料で提供します。iPhoneアプリには、App Storeの規約が別に適用されます。',
+      body: 'この規約は、AIアシスタント向けのVisage AIプラグインと、それがこのウェブサイト上で使う公開サービスに適用します。どちらもVisage AI Consultingが無料で提供します。iPhoneアプリには、App Storeの規約が別に適用されます。',
     },
     {
       title: '2. できること',
