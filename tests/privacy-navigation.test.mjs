@@ -75,8 +75,18 @@ test('Privacy states confirmed handling and drops the claims that were wrong', (
   assert.match(source, /匿名化されたデータではありません/);
   assert.match(source, /It does not delete records saved in our cloud/);
   assert.match(source, /クラウドに保存した記録は消えません/);
-  // No retention period until one is confirmed.
-  assert.doesNotMatch(source, /30 days|30日|90 days|90日/);
+  // Confirmed on 2026-12-23: no automatic deletion of cloud records. "30 days"
+  // appears only for the weather error log and to correct the app's own wording.
+  assert.match(source, /no automatic deletion is running today/);
+  assert.match(source, /現在、自動削除は行っていません/);
+  assert.equal(source.match(/30 days/g).length, 3);
+  assert.equal(source.match(/30日/g).length, 2);
+  // Holds only with the visage-ai-api log fix live. Publish that first.
+  assert.match(source, /does not write them to its logs/);
+  assert.match(source, /ログに書き出さず/);
+  // Older app versions could upload face images; do not claim otherwise.
+  assert.match(source, /Earlier versions of the app could save a cropped face image/);
+  assert.match(source, /以前のバージョンのアプリでは/);
   for (const name of ['OpenWeather', 'OpenStreetMap', 'MapTiler', 'Crashlytics', 'ML Kit', 'Meta Pixel', 'Google Analytics', 'Vercel Web Analytics']) {
     assert.ok(source.split(name).length >= 3, `${name} must appear in both languages`);
   }

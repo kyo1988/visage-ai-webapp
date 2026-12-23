@@ -30,6 +30,7 @@ const enCopy: PrivacyCopy = {
       bullets: [
         'The camera and photo library are used only when you start an analysis or choose a photo.',
         'Your photo is analysed on your device, with Apple frameworks and Google ML Kit. We do not upload face photos as part of the analysis.',
+        'Earlier versions of the app could save a cropped face image and a heatmap to our cloud. Images saved then are not deleted automatically. You can ask us to delete them.',
         'We do not create a template that identifies you as a person.',
         'ML Kit does not send your photos or its results to Google. It does send Google technical information, such as device model and performance data.',
       ],
@@ -59,8 +60,8 @@ const enCopy: PrivacyCopy = {
       title: '5. Location',
       body: 'Location is used only if you allow it in iOS, and only while you use the app.',
       bullets: [
-        'Weather: your position is sent to our server function, which gets the weather. Weather data is provided by OpenWeather.',
-        'Nearby places: your position and your latest readings are sent to our server to choose and sort places. Our server writes them to its operating logs. They are not added to your history.',
+        'Weather: your position is sent to our server function, which gets the weather from OpenWeather. We do not add it to your records. If the request fails, our error log may contain the position. Those logs are kept for 30 days.',
+        'Nearby places: your position and your latest readings are sent to our server to choose and sort places. Our server does not write them to its logs or add them to your history.',
         'Maps: map images are loaded directly from a map provider (OpenStreetMap or MapTiler), which receives your IP address and the map area you view.',
       ],
     },
@@ -104,7 +105,7 @@ const enCopy: PrivacyCopy = {
         'Uninstalling the app removes the data stored on your device. It does not delete records saved in our cloud.',
         'To ask what we hold about you, or to have your cloud records deleted, email us at the address below or use Delete My Data in the app settings.',
         'Because the app does not hold your name or email address, we may ask for details that help us find your records.',
-        'We do not currently publish a fixed retention period for cloud records. You can ask us to delete them at any time.',
+        'Cloud records are not deleted automatically after a fixed period. They stay until they are deleted, and you can ask us to delete them at any time. The consent screen in the app says "30 days", but no automatic deletion is running today.',
       ],
     },
     {
@@ -135,6 +136,7 @@ const jaCopy: PrivacyCopy = {
       bullets: [
         'カメラと写真ライブラリは、分析を始めるとき、または写真を選ぶときだけ使います。',
         '写真は、Appleの機能とGoogle ML Kitを使って端末内で分析します。分析のために顔写真をアップロードすることはありません。',
+        '以前のバージョンのアプリでは、切り抜いた顔の画像とヒートマップをクラウドに保存することがありました。当時保存した画像は自動では削除されません。削除を依頼できます。',
         '個人を識別するためのテンプレートは作成しません。',
         'ML Kitは、写真や処理結果をGoogleに送信しません。ただし、端末の機種や動作状況などの技術情報をGoogleに送信します。',
       ],
@@ -164,8 +166,8 @@ const jaCopy: PrivacyCopy = {
       title: '5. 位置情報',
       body: '位置情報は、iOSで許可した場合に、アプリの使用中だけ使います。',
       bullets: [
-        '天気: 位置を当社のサーバー機能に送信し、天気を取得します。天気データはOpenWeatherの提供です。',
-        '近くのお店や施設: 候補を選んで並べるため、位置と最新の測定値を当社のサーバーに送信します。サーバーは、これらを運用ログに記録します。履歴には追加しません。',
+        '天気: 位置を当社のサーバー機能に送信し、OpenWeatherから天気を取得します。記録には追加しません。取得に失敗した場合は、エラーログに位置が残ることがあります。このログの保存期間は30日です。',
+        '近くのお店や施設: 候補を選んで並べるため、位置と最新の測定値を当社のサーバーに送信します。サーバーは、これらをログに書き出さず、履歴にも追加しません。',
         '地図: 地図の画像は、地図の提供元（OpenStreetMapまたはMapTiler）から直接読み込みます。提供元には、IPアドレスと表示した範囲が伝わります。',
       ],
     },
@@ -209,7 +211,7 @@ const jaCopy: PrivacyCopy = {
         'アプリを削除すると、端末内のデータは消えます。クラウドに保存した記録は消えません。',
         '保存している情報の確認や、クラウドの記録の削除を希望する場合は、下のメールアドレス、またはアプリの設定の「Delete My Data」からご連絡ください。',
         'アプリでは氏名やメールアドレスを保存していないため、記録を特定するための情報をお尋ねすることがあります。',
-        'クラウドの記録について、一律の保存期間は現在公表していません。削除はいつでも依頼できます。',
+        'クラウドの記録には、一定期間で自動的に削除する仕組みがありません。削除するまで残り、削除はいつでも依頼できます。アプリの同意画面には「30 days」（30日）と表示されますが、現在、自動削除は行っていません。',
       ],
     },
     {
