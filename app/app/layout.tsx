@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(base),
   itunes: {
     appId: "6748892785",
+    // People who have the app go to the photo screen (4.12.0 and later).
+    appArgument: `${base}/app`,
   },
   alternates: {
     canonical: `${base}/app`,

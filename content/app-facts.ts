@@ -28,6 +28,16 @@ export const APP_QUESTIONS: { question: string; answer: string }[] = [
       "No. There is no overall score, no skin age and no skin type. Each reading runs from 0 to 100, and higher is not better or worse.",
   },
   {
+    question: "Can I ask an AI assistant about my result?",
+    answer:
+      "Yes, on iPhone. The report has a button that shares your five readings, as text or as data, with the assistant app you choose. You see everything before it is shared, and your photo is not included. Visage AI does not send it for you.",
+  },
+  {
+    question: "Can Siri open it?",
+    answer:
+      "Yes, on iPhone, in English. Siri and Shortcuts can open the photo screen or your Skin Journey. They can also get your latest record as text, if you turn that on in Settings. The camera never starts by itself.",
+  },
+  {
     question: "Which app is it on the App Store?",
     answer: `Its full name is ${APP_FACTS.name}, App Store ID ${APP_FACTS.appStoreId}. Other apps have similar names.`,
   },
