@@ -2,7 +2,7 @@ name: Web Analytics consent and build verification
 on:
   pull_request:
     paths:
-      - "app/layout.tsx"
+      - "components/layout/RootDocument.tsx"
       - "app/app/AppCookieBanner.tsx"
       - "app/[locale]/privacy/page.tsx"
       - "components/layout/StickyHeader.tsx"

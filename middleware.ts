@@ -36,6 +36,10 @@ const SUSPENDED_SEGMENTS = new Set([
 // Cover old unprefixed links and current locale-prefixed sharing routes.
 const STOPPED_SHARE_PATH = /^\/(?:(?:ja|en)\/)?(?:report|result|direct-view|store-demo)(?:\/|$)/;
 
+// First segments that are real addresses. Any other one is not a page: without this it
+// would match /[locale], whose layout can only answer with an empty document.
+const TOP_LEVEL = new Set(['app', 'learn', 'mcp', 'api', '.well-known']);
+
 const STOPPED_APIS = new Set(['/api/demo-request', '/api/whitepaper/submit']);
 
 // Unprefixed paths that keep their legacy 308 redirect to the /ja version.
@@ -122,6 +126,11 @@ export default function middleware(req: NextRequest) {
   if (!hasLocale && KEPT_UNPREFIXED.test(p)) {
     url.pathname = '/ja' + p;
     return NextResponse.redirect(url, 308);
+  }
+
+  if (segments.length > 0 && !hasLocale && !TOP_LEVEL.has(segments[0])) {
+    url.pathname = '/404/not-a-page';
+    return NextResponse.rewrite(url);
   }
 
   return NextResponse.next();

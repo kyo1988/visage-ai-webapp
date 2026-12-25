@@ -4,13 +4,25 @@
 //
 
 import Link from 'next/link';
+import { supportPageMetadata } from '@/app/lib/page-metadata';
+
+// The page is in English at both addresses, so /en/contact is the original.
+export function generateMetadata({ params }: { params: { locale: string } }) {
+    return supportPageMetadata(params.locale, 'contact', {
+        en: {
+            title: 'Contact and App Support | Visage AI: Skin Advisor',
+            description:
+                'Contact for the iPhone app Visage AI: Skin Advisor (App Store ID 6748892785, by Kyoichiro Harada): app help, privacy questions and data requests.',
+        },
+    });
+}
 
 export default function ContactPage() {
     const CONTACT_EMAIL = 'kyoharada@visageaiconsulting.com';
     const PRIVACY_EMAIL = 'kyoharada@visageaiconsulting.com';
 
     return (
-        <main className="flex min-h-screen flex-col items-center justify-center p-8 bg-gray-50 text-gray-800 font-sans">
+        <main lang="en" className="flex min-h-screen flex-col items-center justify-center p-8 bg-gray-50 text-gray-800 font-sans">
             <div className="max-w-2xl w-full bg-white p-8 md:p-12 rounded-lg shadow-md">
 
                 <header className="border-b pb-6 mb-6">

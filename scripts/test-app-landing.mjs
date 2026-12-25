@@ -236,10 +236,12 @@ test('a true-screen image-led hero precedes honest saved-routine and journey cap
   assert.ok(!html.includes('Analyze Again'));
 });
 
-test('Product Value First metadata is aligned without a placeholder share image', () => {
+test('Product Value First metadata is aligned and shares a real picture', () => {
   const { metadata } = load('app/app/layout.tsx', {
     'next/script': { __esModule: true, default: () => null },
     './AppCookieBanner': { __esModule: true, default: () => null },
+    '@/components/layout/RootDocument': { __esModule: true, default: () => null },
+    '@/app/lib/page-metadata': load('app/lib/page-metadata.ts'),
   }, { URL });
   assert.equal(metadata.title, 'Visage AI: Skin Advisor | Photo Progress Tracker for iPhone');
   assert.equal(metadata.openGraph.title, metadata.title);
@@ -251,8 +253,14 @@ test('Product Value First metadata is aligned without a placeholder share image'
   assert.equal(metadata.itunes.appId, '6748892785');
   assert.ok(metadata.alternates.canonical.endsWith('/app'));
   assert.match(metadata.description, /not a medical diagnosis/);
-  assert.equal(metadata.openGraph.images, undefined);
-  assert.equal(metadata.twitter.images, undefined);
-  assert.equal(metadata.twitter.card, 'summary');
-  assert.ok(!read('app/app/layout.tsx').includes('/og.jpg'));
+  assert.equal(metadata.twitter.card, 'summary_large_image');
+  assert.equal(metadata.openGraph.images[0].url, '/og.jpg');
+  assert.equal(metadata.twitter.images[0].url, '/og.jpg');
+  // A real picture of the stated size, not the 71-byte placeholder of 2025.
+  const picture = fs.readFileSync(path.join(root, 'public/og.jpg'));
+  assert.ok(picture.length > 20000 && picture.length < 400000);
+  assert.equal(picture.readUInt16BE(0), 0xffd8);
+  let at = 2;
+  while (![0xffc0, 0xffc2].includes(picture.readUInt16BE(at))) at += 2 + picture.readUInt16BE(at + 2);
+  assert.deepEqual([picture.readUInt16BE(at + 7), picture.readUInt16BE(at + 5)], [1200, 630]);
 });

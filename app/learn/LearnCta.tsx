@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { captureUtms } from "@/app/lib/utm-capture";
 import { track } from "@/app/lib/analytics";
 import { trackConsentedMarketingClick } from "@/components/analytics/marketingClickTracking";
 import type { Hypothesis } from "@/content/b2c-search-pages";
@@ -31,6 +32,7 @@ export default function LearnCta({
           href="/app"
           data-analytics-id="seo_app_cta_click"
           onClick={() => {
+            captureUtms();
             track("seo_app_cta_click", { slug, hypothesis, from: "learn" });
             trackConsentedMarketingClick("learn_app_cta_click");
           }}

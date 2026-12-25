@@ -30,6 +30,7 @@ function component(file, route, locale = 'en') {
     },
     '@/app/lib/analytics': { track: () => {} },
     '../../app/lib/analytics': { track: () => {} },
+    '@/app/lib/page-metadata': { supportPageMetadata: () => ({}) },
     '../common/LocaleSwitcher': { LocaleSwitcher: () => null },
     '../common/DemoButton': { DemoButton: () => React.createElement('span', null, 'Book a Demo') },
   };

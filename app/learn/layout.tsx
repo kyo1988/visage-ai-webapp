@@ -3,8 +3,10 @@ import Script from "next/script";
 import { Suspense } from "react";
 import AnalyticsListener from "@/app/analytics-listener";
 import AppCookieBanner from "@/app/app/AppCookieBanner";
+import RootDocument from "@/components/layout/RootDocument";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.visageaiconsulting.com"),
   itunes: {
     appId: "6748892785",
   },
@@ -18,7 +20,7 @@ export default function LearnLayout({
   const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
-    <>
+    <RootDocument lang="en">
       {GA_ID && (
         <>
           {/* Consent Mode v2: default denied; AppCookieBanner updates to 'granted' on accept.
@@ -61,6 +63,6 @@ export default function LearnLayout({
         <AnalyticsListener />
       </Suspense>
       <AppCookieBanner />
-    </>
+    </RootDocument>
   );
 }

@@ -1,3 +1,5 @@
+import { supportPageMetadata } from '@/app/lib/page-metadata';
+
 type Copy = { title: string; updated: string; sections: { title: string; body: string }[]; back: string };
 
 const en: Copy = {
@@ -73,7 +75,18 @@ const ja: Copy = {
 };
 
 export function generateMetadata({ params }: { params: { locale: string } }) {
-  return { title: `${(params.locale === 'ja' ? ja : en).title} | Visage AI` };
+  return supportPageMetadata(params.locale, 'terms', {
+    en: {
+      title: `${en.title} | Visage AI: Skin Advisor`,
+      description:
+        'Terms for the Visage AI Photo Record plugin for AI assistants and the public read-only service behind it, provided by Visage AI Consulting.',
+    },
+    ja: {
+      title: `${ja.title} | Visage AI: Skin Advisor`,
+      description:
+        'AIアシスタント向けプラグイン「Visage AI Photo Record」と、その公開の読み取り専用サービスの利用規約です。提供元はVisage AI Consultingです。',
+    },
+  });
 }
 
 export default function PluginTermsPage({ params }: { params: { locale: string } }) {
@@ -104,6 +117,9 @@ export default function PluginTermsPage({ params }: { params: { locale: string }
             </a>
             <a className={link} href={`/${isJa ? 'ja' : 'en'}/contact`}>
               {isJa ? 'お問い合わせ' : 'Contact'}
+            </a>
+            <a className={link} href={`/${isJa ? 'en' : 'ja'}/terms`} hrefLang={isJa ? 'en' : 'ja'} lang={isJa ? 'en' : 'ja'}>
+              {isJa ? 'These terms in English' : '日本語の利用規約'}
             </a>
           </p>
         </div>

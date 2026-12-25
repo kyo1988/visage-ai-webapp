@@ -8,11 +8,14 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import AnalyticsListener from "../analytics-listener";
 import CookieBanner from "@/components/CookieBanner";
+import VercelMarketingAnalytics from "@/components/analytics/VercelMarketingAnalytics";
 
 const base =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.visageaiconsulting.com";
 
 export const metadata: Metadata = {
+  title: "Visage AI: Skin Advisor",
+  description: "See how your skin looks in one photo, in five plain readings.",
   metadataBase: new URL(base),
 };
 
@@ -87,6 +90,7 @@ export default async function RootLayout({
           <AnalyticsListener />
         </Suspense>
         <CookieBanner />
+        <VercelMarketingAnalytics deploymentIsProduction={process.env.VERCEL_ENV === "production"} />
       </body>
     </html>
   );

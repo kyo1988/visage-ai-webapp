@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { SHARE_IMAGE } from "@/app/lib/page-metadata";
 import LearnCta from "@/app/learn/LearnCta";
+import GuideJsonLd from "@/components/GuideJsonLd";
 import { japaneseB2CSearchPages } from "@/content/b2c-search-pages-ja";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.visageaiconsulting.com";
@@ -47,6 +49,7 @@ export function generateMetadata({
       siteName: "Visage AI",
       locale: "ja_JP",
       type: "article",
+      images: [SHARE_IMAGE],
     },
     robots: { index: true, follow: true },
   };
@@ -63,6 +66,13 @@ export default function JapaneseLearnArticle({
 
   return (
     <article className="min-h-screen bg-gradient-to-b from-[#FAF8FF] to-[#E8E2F8] text-[#231C38]">
+      <GuideJsonLd
+        language="ja"
+        url={`${SITE_URL}/ja/learn/${page.slug}`}
+        hub={{ name: "スキンケア見直しガイド", url: `${SITE_URL}/ja/learn` }}
+        headline={page.h1}
+        description={page.description}
+      />
       <header className="mx-auto w-full max-w-3xl px-6 pt-12 md:pt-20">
         <a href="/ja/learn" className="text-sm font-semibold text-[#5F46BE] hover:underline">
           ← スキンケア見直しガイド

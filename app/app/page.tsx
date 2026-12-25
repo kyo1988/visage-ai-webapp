@@ -138,6 +138,7 @@ export default function AppLandingPage() {
             <p className="mt-5 max-w-[480px] text-[14px] leading-[1.75] text-[#615b54] sm:text-[16px]">Pick a reading and follow your own record. Changes are not proof of skin improvement or a product&apos;s effect.</p>
             <nav aria-label="Skincare guides" className="mt-5 flex flex-col gap-3 text-sm underline">
               <a href="/learn/how-to-track-skincare-routine-progress">How to compare two photos in similar light</a>
+              <a href="/learn/share-skin-readings-with-ai-assistant-without-photos">Ask an AI assistant without sending your photo</a>
               <a href="/learn/do-i-need-another-skincare-product">Do I need another skincare product?</a>
               <a href="/learn">All skincare guides</a>
             </nav>
@@ -183,6 +184,7 @@ export default function AppLandingPage() {
           <span className="text-[21px] text-[#292723]" style={serif}>Visage AI</span>
           <div className="flex flex-wrap gap-x-7 gap-y-2 text-[13px] text-[#686159]">
             <a href="/en/privacy" className="underline-offset-4 hover:underline">Privacy Policy</a>
+            <a href="/en/terms" className="underline-offset-4 hover:underline">Plugin terms</a>
             <a href="/en/contact" className="underline-offset-4 hover:underline">Contact</a>
           </div>
           <p className="text-[11px] text-[#7b736a]">© {new Date().getFullYear()} Visage AI · Beauty guidance only</p>

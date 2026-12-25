@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import AppCookieBanner from "./AppCookieBanner";
+import RootDocument from "@/components/layout/RootDocument";
 import { APP_FACTS } from "@/content/app-facts";
+import { SHARE_IMAGE } from "@/app/lib/page-metadata";
 
 const base =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.visageaiconsulting.com";
@@ -29,9 +31,11 @@ export const metadata: Metadata = {
     siteName: "Visage AI",
     locale: "en_US",
     type: "website",
+    images: [SHARE_IMAGE],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: [SHARE_IMAGE],
     title: TITLE,
     description: DESCRIPTION,
   },
@@ -51,6 +55,7 @@ const APP_JSON_LD = {
   applicationCategory: "Health & Fitness",
   identifier: APP_FACTS.appStoreId,
   author: { "@type": "Person", name: "Kyoichiro Harada" },
+  publisher: { "@type": "Organization", name: "Visage AI Consulting", url: base },
   "@id": `${base}/app#software`,
   url: `${base}/app`,
   sameAs: APP_FACTS.storeUrl,
@@ -66,7 +71,7 @@ export default function AppLandingLayout({
   const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
-    <>
+    <RootDocument lang="en">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(APP_JSON_LD) }}
@@ -110,6 +115,6 @@ export default function AppLandingLayout({
       )}
       {children}
       <AppCookieBanner />
-    </>
+    </RootDocument>
   );
 }

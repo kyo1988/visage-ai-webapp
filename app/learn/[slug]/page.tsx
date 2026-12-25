@@ -8,6 +8,7 @@ import {
   getRelatedPages,
 } from "@/content/b2c-search-pages";
 import LearnCta from "../LearnCta";
+import GuideJsonLd from "@/components/GuideJsonLd";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.visageaiconsulting.com";
@@ -78,6 +79,15 @@ export default function LearnArticlePage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#FAF8FF] to-[#E8E2F8] text-[#231C38]">
+      <GuideJsonLd
+        language="en"
+        url={`${SITE_URL}/learn/${page.slug}`}
+        hub={{ name: "Skincare Routine Guides", url: `${SITE_URL}/learn` }}
+        headline={page.h1}
+        description={page.description}
+        image={`${SITE_URL}${page.image.src}`}
+        faqs={page.faqs}
+      />
       <article className="mx-auto w-full max-w-2xl px-6 pt-12 pb-20 md:pt-20 md:pb-28">
         <Link
           href="/learn"

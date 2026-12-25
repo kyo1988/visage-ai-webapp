@@ -422,9 +422,10 @@ export const b2cSearchPages: B2CSearchPage[] = [
       alt: "Skin Journey with sample data: texture at 66 on Dec 22 and 71 on Jan 19, with a note that higher is not better or worse",
     },
     relatedSlugs: [
+      "how-to-tell-if-two-skin-photos-are-comparable",
+      "share-skin-readings-with-ai-assistant-without-photos",
+      "skin-tracking-without-skin-age-or-overall-score",
       "is-my-skincare-routine-enough",
-      "how-to-simplify-skincare-routine",
-      "skincare-checklist-before-buying",
     ],
     linkLabel: "tracking skincare progress with dated comparisons",
   },
@@ -501,6 +502,232 @@ export const b2cSearchPages: B2CSearchPage[] = [
       "how-to-track-skincare-routine-progress",
     ],
     linkLabel: "a checklist to run before buying a new skincare product",
+  },
+  {
+    slug: "how-to-tell-if-two-skin-photos-are-comparable",
+    title: "How to Tell If Two Skin Photos Are Comparable",
+    description:
+      "Light, angle, focus, makeup and timing can change how skin looks in a photo when your skin has not changed. What to check before you read anything into a difference.",
+    h1: "How to Tell If Two Skin Photos Are Comparable",
+    shortAnswer:
+      "Two photos are worth comparing when the light, angle, distance, focus and point in your routine are close enough that the camera is not the main thing that changed. Visage AI: Skin Advisor sets two saved results side by side only when both were measured the same way and the photo quality matches. It cannot tell whether the light was the same, so that part is up to you.",
+    sections: [
+      {
+        heading: "Why two ordinary selfies rarely compare cleanly",
+        paragraphs: [
+          "Two selfies taken weeks apart usually differ in more than your skin. A ceiling light casts shadows that daylight softens. A little motion blur smooths over detail. Skin looks different just after moisturizer than it does bare.",
+          "Put two mismatched photos side by side and it is easy to read a brighter window or a sharper focus as a change in your skin.",
+        ],
+      },
+      {
+        heading: "Five things to check first",
+        list: [
+          "Light: face the same window or lamp at about the same time of day, and do not mix warm evening bulbs with daylight.",
+          "Point in your routine: pick one you can repeat, such as clean, dry skin before any product.",
+          "Distance and angle: keep the camera at eye level and about the same distance from your face.",
+          "Focus: wipe the lens, hold still and check that the photo is sharp.",
+          "Hair, glasses and makeup: keep them the same in both photos, or leave them out of both.",
+        ],
+      },
+      {
+        heading: "What the app checks, and what it cannot know",
+        paragraphs: [
+          "Visage AI: Skin Advisor on iPhone reads five things from one photo: texture, brightness, clarity, lip line and eye area. Before it shows an earlier value beside a new one, it checks that both results were measured the same way and that the photo quality matches. When they do not match, it says it has not compared them and gives the reason.",
+          "You can take a photo in the app or choose one from your library. Either way, the record carries the day you measured the photo, not the day it was taken. An old photo measured today is dated today, so measure a new photo on the day you take it if you want the dates to mean something.",
+        ],
+      },
+      {
+        heading: "When two photos do not match",
+        paragraphs: [
+          "Treat the odd one as a single snapshot rather than part of a trend, and take the next photo in your usual spot at your usual point in the routine.",
+          "Even when two results can be set side by side, a difference is cosmetic information. It is not proof of improvement, and it does not show which product, if any, caused it.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can Visage AI tell whether the light was the same as last time?",
+        answer:
+          "No. It checks how the results were measured and whether the photo quality matches. It cannot tell whether the light was the same, so use the same spot and similar light.",
+      },
+      {
+        question: "Can I compare two old selfies from my photo library?",
+        answer:
+          "Not as a dated before and after. You can choose a photo from your library and measure it, but the record is dated the day you measure it, and the app does not know when or where the photo was taken.",
+      },
+      {
+        question: "If two results can be compared and a number changed, did my product work?",
+        answer:
+          "The number cannot tell you that. Each reading runs from 0 to 100, and higher is not better or worse. Light, sleep, weather and makeup can all change how skin looks in a photo.",
+      },
+    ],
+    hypothesis: "H3",
+    cta: {
+      heading: "Start with one photo you can repeat",
+      body: "Take a photo in Visage AI on iPhone and save the five readings. Next time, use similar light and the same point in your routine, so the two are easier to set side by side.",
+      label: "Explore Visage AI",
+    },
+    image: {
+      src: "/images/app-landing/411/skin-journey.png",
+      width: 1206,
+      height: 1830,
+      alt: "Skin Journey with sample data: texture at 66 on Dec 22 and 71 on Jan 19, with a note that higher is not better or worse",
+    },
+    relatedSlugs: [
+      "how-to-track-skincare-routine-progress",
+      "share-skin-readings-with-ai-assistant-without-photos",
+      "skin-tracking-without-skin-age-or-overall-score",
+    ],
+    linkLabel: "how to tell whether two skin photos are comparable",
+  },
+  {
+    slug: "share-skin-readings-with-ai-assistant-without-photos",
+    title: "How to Ask an AI Assistant About Your Skin Without Sending a Face Photo",
+    description:
+      "Measure on your iPhone first, then share only the numbers you have checked. How to talk to ChatGPT, Claude or another assistant about skin readings with no photo in the chat.",
+    h1: "How to Ask an AI Assistant About Your Skin Without Sending a Face Photo",
+    shortAnswer:
+      "Keep the measuring and the conversation apart. Measure a photo on your iPhone, then share only the readings, as text or as data, with the assistant you choose. In Visage AI: Skin Advisor you see everything before it is shared, your photo is not included, and the app does not send it for you.",
+    sections: [
+      {
+        heading: "Why leave the photo out",
+        paragraphs: [
+          "A close-up of your face says who you are. If you would rather not have one in a chat history, you can still have a useful conversation from a few dated numbers and your own notes.",
+          "Numbers measured the same way each time are also easier to discuss than a fresh description of each selfie, because an assistant's wording can change with how you ask.",
+        ],
+      },
+      {
+        heading: "What Visage AI shares, and when",
+        paragraphs: [
+          "On iPhone, the report has a button that shares your five readings: texture, brightness, clarity, lip line and eye area, each from 0 to 100. You choose text or data (JSON). When an earlier result can be set beside the new one, its values are included too. When it cannot, the text says so.",
+          "You see the whole text first and pick the app it goes to. Your photo is not included. The photo is analysed on your device and is not uploaded for the analysis. Outside guest mode, the readings themselves are saved to our cloud under a user ID, as the privacy policy explains.",
+        ],
+      },
+      {
+        heading: "Questions that work well",
+        list: [
+          "What does each reading describe, and what can it not tell me?",
+          "Which of these two results can be compared, and what could have changed besides my skin?",
+          "How should I take the next photo so that it is easier to compare?",
+          "Here are my notes on what I used and when. What do they not show?",
+        ],
+      },
+      {
+        heading: "Where the answer stops",
+        paragraphs: [
+          "The readings are cosmetic information, and an assistant's reply about them is not a diagnosis or treatment advice. If something about your skin worries you, ask a doctor or pharmacist.",
+          "For assistants that support plugins, there is also a public reference, Visage AI Photo Record. It explains the readings and the rules for comparing them. It does not connect to the app, and it cannot see your photos or your saved records.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Does Visage AI send my readings or photos to ChatGPT or Claude?",
+        answer:
+          "No. Nothing goes to an assistant unless you tap share, look at the text and choose the app yourself. Your photo is not included.",
+      },
+      {
+        question: "Is Visage AI made by or partnered with an AI assistant company?",
+        answer:
+          "No. Visage AI: Skin Advisor is an independent iPhone app by Kyoichiro Harada, App Store ID 6748892785. It shares plain text or JSON, which you can use with the assistant you prefer.",
+      },
+      {
+        question: "Can an assistant diagnose a skin condition from these readings?",
+        answer:
+          "No. The five readings describe how skin looks in one photo. They are not a medical test, and neither the app nor an assistant can diagnose a condition from them.",
+      },
+    ],
+    hypothesis: "H3",
+    cta: {
+      heading: "Share the numbers, keep the photo",
+      body: "Measure one photo in Visage AI on iPhone, look over the five readings, and share them as text with the assistant you choose.",
+      label: "Explore Visage AI",
+    },
+    image: {
+      src: "/images/app-landing/411/report-readings.png",
+      width: 1206,
+      height: 1490,
+      alt: "App report with sample data: five readings from lower to higher, with the earlier values beside them",
+    },
+    relatedSlugs: [
+      "how-to-tell-if-two-skin-photos-are-comparable",
+      "how-to-track-skincare-routine-progress",
+      "skin-tracking-without-skin-age-or-overall-score",
+    ],
+    linkLabel: "asking an AI assistant about your skin without sending a photo",
+  },
+  {
+    slug: "skin-tracking-without-skin-age-or-overall-score",
+    title: "Skin Tracking Without a Skin Age or an Overall Score",
+    description:
+      "One score or a guessed skin age hides what changed and why. How to follow separate readings over time, and keep them apart from decisions about products.",
+    h1: "Skin Tracking Without a Skin Age or an Overall Score",
+    shortAnswer:
+      "You can follow how your skin looks over time without a grade. Look at separate readings, compare only photos that match, and treat a difference as something to notice rather than a result. Visage AI: Skin Advisor shows five readings from 0 to 100, where higher is not better or worse, and shows no overall score, skin age or skin type.",
+    sections: [
+      {
+        heading: "What one number leaves out",
+        paragraphs: [
+          "Texture, brightness, clarity, the lip line and the eye area do not move together. Rolled into one score, a brighter room and a real change can look the same, and you cannot tell which part moved.",
+          "A guessed skin age has the same problem, and it adds a judgement: older or younger than you are. Neither tells you what was different about the photo.",
+        ],
+      },
+      {
+        heading: "Five separate readings instead",
+        paragraphs: [
+          "Visage AI reads texture, brightness, clarity, lip line and eye area from one photo. Each has its own line from 0 to 100. The ends are lower and higher, not bad and good, and the app does not pick a goal for you.",
+          "In Skin Journey you choose one reading and follow it across your saved results. A difference between two comparable results is a description of two photos. It is not proof of improvement and not a medical diagnosis.",
+        ],
+      },
+      {
+        heading: "Keep the readings apart from your shopping list",
+        paragraphs: [
+          "When a lower number comes with a product suggestion, every dip starts to look like a reason to buy. It helps to keep the two questions apart: how your skin looks in a photo, and what is on your shelf.",
+          "In Visage AI, My Routine is the list of products you save yourself, and Routine Check reports category presence in that list only. It does not establish effectiveness, whether a product suits you, or whether your routine is adequate. A category that is not listed is not a reason to buy something.",
+        ],
+      },
+      {
+        heading: "When this way of tracking fits",
+        paragraphs: [
+          "It fits when you want a calm record: a photo every few weeks in similar light, a short note about what you used, and no grade to chase. It does not fit if you need a diagnosis. For that, see a health professional.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Why does Visage AI not show an overall score or a skin age?",
+        answer:
+          "Because the five readings describe different things, and one number would hide which of them changed. The app shows each reading on its own.",
+      },
+      {
+        question: "If higher is not better, how do I read the numbers?",
+        answer:
+          "Read each one as a position between lower and higher for that photo. When two results can be compared, you can see whether a reading moved. Light, angle, focus and makeup can move it too.",
+      },
+      {
+        question: "Does Routine Check tell me what to buy when a reading changes?",
+        answer:
+          "No. Routine Check only reports which categories are in the list you saved. It cannot judge effectiveness or tell you whether you need another product.",
+      },
+    ],
+    hypothesis: "H4",
+    cta: {
+      heading: "Five readings, no grade",
+      body: "Take one photo in Visage AI on iPhone and see five separate readings, with no overall score and no skin age.",
+      label: "Explore Visage AI",
+    },
+    image: {
+      src: "/images/app-landing/411/report-readings.png",
+      width: 1206,
+      height: 1490,
+      alt: "App report with sample data: texture, brightness, clarity, lip line and eye area, each from lower to higher, with no overall score",
+    },
+    relatedSlugs: [
+      "how-to-track-skincare-routine-progress",
+      "how-to-tell-if-two-skin-photos-are-comparable",
+      "how-to-simplify-skincare-routine",
+    ],
+    linkLabel: "skin tracking without a skin age or an overall score",
   },
 ];
 

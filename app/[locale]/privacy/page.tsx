@@ -1,3 +1,20 @@
+import { supportPageMetadata } from '@/app/lib/page-metadata';
+
+export function generateMetadata({ params }: { params: { locale: string } }) {
+  return supportPageMetadata(params.locale, 'privacy', {
+    en: {
+      title: 'Privacy Policy | Visage AI: Skin Advisor for iPhone',
+      description:
+        'The privacy policy of the iPhone app Visage AI: Skin Advisor (App Store ID 6748892785, by Kyoichiro Harada) and of this website: what stays on your device, what is sent, and how to have it deleted.',
+    },
+    ja: {
+      title: 'プライバシーポリシー | Visage AI: Skin Advisor（iPhoneアプリ）',
+      description:
+        'iPhoneアプリ「Visage AI: Skin Advisor」（App Store ID 6748892785、開発者 Kyoichiro Harada）と公式サイトのプライバシーポリシー。端末内で処理するもの、送信するもの、削除の依頼方法を説明します。',
+    },
+  });
+}
+
 type PrivacyCopy = {
   pageTitle: string;
   updatedAt: string;
@@ -286,6 +303,17 @@ export default function PrivacyPolicyPage({
                 className="text-blue-600 hover:underline"
               >
                 {copy.contactEmail}
+              </a>
+            </p>
+            <p className="mt-4 flex flex-wrap gap-x-6">
+              <a href="/en/dsr" className="inline-flex min-h-11 items-center text-blue-600 hover:underline">
+                {isJa ? 'データの開示・削除の依頼（英語）' : 'Ask for your data or its deletion'}
+              </a>
+              <a href={`/${isJa ? 'ja' : 'en'}/terms`} className="inline-flex min-h-11 items-center text-blue-600 hover:underline">
+                {isJa ? 'プラグイン利用規約' : 'Plugin terms'}
+              </a>
+              <a href={`/${isJa ? 'en' : 'ja'}/privacy`} hrefLang={isJa ? 'en' : 'ja'} lang={isJa ? 'en' : 'ja'} className="inline-flex min-h-11 items-center text-blue-600 hover:underline">
+                {isJa ? 'Privacy Policy in English' : '日本語のプライバシーポリシー'}
               </a>
             </p>
           </section>

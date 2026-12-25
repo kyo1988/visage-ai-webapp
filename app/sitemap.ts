@@ -8,8 +8,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     '/app',
     '/ja/privacy', '/en/privacy',
-    '/ja/dsr', '/en/dsr',
-    '/ja/contact', '/en/contact',
+    '/ja/terms', '/en/terms',
+    // The Japanese addresses of these two show the English page and name it as the original.
+    '/en/dsr', '/en/contact',
     '/learn', ...b2cSearchPages.map((p) => `/learn/${p.slug}`),
     '/ja/learn',
     '/ja/learn/skincare-routine-review',
@@ -17,6 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/ja/learn/skincare-before-buying-checklist'
   ];
   const enToJa: Record<string, string> = {
+    '/en/privacy': '/ja/privacy',
+    '/en/terms': '/ja/terms',
     '/learn': '/ja/learn',
     '/learn/is-my-skincare-routine-enough': '/ja/learn/skincare-routine-review',
     '/learn/do-i-need-another-skincare-product': '/ja/learn/do-i-need-another-skincare-product',

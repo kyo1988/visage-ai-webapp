@@ -17,9 +17,9 @@ function load(file, env = {}, imports = {}) {
 const source = load('content/b2c-search-pages.ts');
 const pages = source.b2cSearchPages;
 
-test('six existing slugs, hypothesis taxonomy and related-page graph remain intact',()=>{
+test('the nine guides, hypothesis taxonomy and related-page graph remain intact',()=>{
  assert.deepEqual(JSON.parse(JSON.stringify(pages.map(p=>[p.slug,p.hypothesis]))),[
- ['is-my-skincare-routine-enough','H4'],['do-i-need-another-skincare-product','H2'],['how-to-simplify-skincare-routine','H4'],['is-my-skincare-routine-too-complicated','H4'],['how-to-track-skincare-routine-progress','H3'],['skincare-checklist-before-buying','H2']]);
+ ['is-my-skincare-routine-enough','H4'],['do-i-need-another-skincare-product','H2'],['how-to-simplify-skincare-routine','H4'],['is-my-skincare-routine-too-complicated','H4'],['how-to-track-skincare-routine-progress','H3'],['skincare-checklist-before-buying','H2'],['how-to-tell-if-two-skin-photos-are-comparable','H3'],['share-skin-readings-with-ai-assistant-without-photos','H3'],['skin-tracking-without-skin-age-or-overall-score','H4']]);
  for(const p of pages){assert.equal(source.getB2CSearchPage(p.slug),p);assert.equal(source.getRelatedPages(p).length,p.relatedSlugs.length);assert.ok(p.sections.length>=4);assert.ok(p.faqs.length>=3)}
 });
 
@@ -61,4 +61,12 @@ test('robots and sitemap use the same configured site origin and safe production
   const robots=load('app/robots.ts',env).default();const sitemap=load('app/sitemap.ts',env,{'@/content/b2c-search-pages':source}).default();const base=env.NEXT_PUBLIC_SITE_URL??'https://www.visageaiconsulting.com';assert.equal(robots.sitemap,base+'/sitemap.xml');assert.ok(sitemap.every(x=>x.url.startsWith(base+'/')));assert.equal(robots.rules[0].allow,'/');for(const p of pages)assert.ok(sitemap.some(x=>x.url===base+'/learn/'+p.slug));
  }
  const render=read('app/learn/[slug]/page.tsx');assert.match(render,/index: true/);assert.match(render,/follow: true/);
+});
+
+test('the 2026-12-26 guides say only what the released app does',()=>{
+ const [compare,share,score]=pages.slice(6).map(p=>JSON.stringify(p));
+ assert.match(compare,/choose one from your library/);assert.match(compare,/the day you measured the photo, not the day it was taken/);assert.match(compare,/cannot tell whether the light was the same/);
+ assert.match(share,/Your photo is not included/);assert.match(share,/does not send it for you/);assert.match(share,/saved to our cloud under a user ID/);
+ assert.match(score,/shows no overall score, skin age or skin type/);
+ for(const p of pages.slice(6)){const t=JSON.stringify(p);assert.doesNotMatch(t,/remind|notification|barcode|\/add|change history|clinical|\bcures?\b|\bheals?\b|\btreats\b|guarantee|certified/i,p.slug)}
 });

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SHARE_IMAGE } from "@/app/lib/page-metadata";
 import { japaneseB2CSearchPages } from "@/content/b2c-search-pages-ja";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.visageaiconsulting.com";
@@ -27,6 +28,7 @@ export function generateMetadata({ params: { locale } }: { params: { locale: str
       siteName: "Visage AI",
       locale: "ja_JP",
       type: "website",
+      images: [SHARE_IMAGE],
     },
     robots: { index: true, follow: true },
   };
