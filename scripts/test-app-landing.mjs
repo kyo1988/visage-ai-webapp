@@ -40,13 +40,20 @@ test('the page says what the app is, in the same words as its structured data', 
   }
   const all = JSON.stringify(facts);
   assert.match(all, /says it has not compared them and gives the reason/);
-  assert.match(all, /cannot tell whether the light was the same/);
+  // Measured on the phone, app 4.14.0 and later.
+  assert.match(all, /that alone can move a reading/);
+  assert.match(all, /does not check the color of the light or makeup/);
   assert.match(all, /higher is not better or worse/);
   assert.doesNotMatch(all, /improve|diagnos|treat|best|accurate|ChatGPT|Gemini|Claude/i);
   // What sharing does and does not do (app 4.12.0 and later).
   assert.match(all, /your photo is not included/);
   assert.match(all, /does not send it for you/);
   assert.match(all, /if you turn that on in Settings/);
+  // Products beside the readings (app 4.15.0 and later).
+  assert.match(all, /does not show that a product caused a change/);
+  // One reminder, only when asked for (app 4.17.0 and later).
+  assert.match(all, /Only if you ask/);
+  assert.match(all, /shown once and does not repeat/);
   const layout = read('app/app/layout.tsx');
   assert.match(layout, /application\/ld\+json/);
   assert.match(layout, /appArgument: `\$\{base\}\/app`/);

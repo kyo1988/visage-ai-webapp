@@ -30,7 +30,7 @@ type PrivacyCopy = {
 
 const enCopy: PrivacyCopy = {
   pageTitle: 'Privacy Policy',
-  updatedAt: 'Last Updated: December 23, 2026',
+  updatedAt: 'Last Updated: December 26, 2026',
   intro:
     'This policy covers the Visage AI iPhone app and this website. It explains what is processed on your device, what is sent to us and to the services we use, and how to have it deleted.',
   sections: [
@@ -67,7 +67,10 @@ const enCopy: PrivacyCopy = {
     {
       title: '4. What Stays on Your Device',
       bullets: [
-        'The product list in My Routine, readings waiting to be sent, and a short-term copy of the weather.',
+        'The products in My Routine, with the days you started, added or removed them. This includes product names you type yourself, which are not sent to our servers. It may be part of your device backup.',
+        'Readings waiting to be sent, and a short-term copy of the weather.',
+        'How each photo was taken: brightness, focus, and the size and angle of the face. The app keeps this to compare a photo with your earlier one. It is not sent to our servers. It may be part of your device backup.',
+        'The day and time you choose for your next photo, and whether you asked for a reminder. The reminder is off unless you turn it on. Your iPhone shows it once, without our servers, and it says nothing about your skin or products. The app also keeps the date of the newest photo you shared, so that you can share only what is new. These are not sent to our servers. They may be part of your device backup.',
         'PDF reports. They are created on your device and leave it only if you share them.',
         'Siri data. Siri access is off unless you turn it on. When it is on, shortcuts you run on your device can read your personal color and face balance results and your latest photo record: the readings, the date, and earlier readings. A shortcut that passes them to another app or service sends them there.',
         'Guest mode does not save analysis history to our cloud.',
@@ -112,7 +115,7 @@ const enCopy: PrivacyCopy = {
       title: '9. Third-Party AI Services',
       bullets: [
         'We do NOT send user data to OpenAI, Anthropic, Google Gemini, or any other third-party AI service.',
-        'You can choose to share a photo record yourself. The app first shows everything that will be shared: the readings, the photo dates, earlier readings, and whether they can be compared. It then goes to the app you choose, such as an AI assistant. It does not include your photo, user ID, estimated age or location.',
+        'You can choose to share a photo record yourself. The app first shows everything that will be shared: the readings, the photo dates, earlier readings, whether they can be compared, how a photo differs from the earlier one, such as "darker", and the day you chose for your next photo. You can also add the products in My Routine, with those days. They are left out unless you turn that on each time. The record then goes to the app you choose, such as an AI assistant. It does not include your photo, user ID, estimated age or location.',
         'After you share a record, the terms and privacy policy of the service you chose apply. We cannot see or delete that copy.',
         'Skin analysis runs on your device and does not use cloud AI.',
         'Nearby places are chosen by our own server, without a third-party AI model.',
@@ -140,7 +143,7 @@ const enCopy: PrivacyCopy = {
 
 const jaCopy: PrivacyCopy = {
   pageTitle: 'プライバシーポリシー',
-  updatedAt: '最終更新日: 2026年12月23日',
+  updatedAt: '最終更新日: 2026年12月26日',
   intro:
     'このポリシーは、iPhoneアプリ「Visage AI」とこのウェブサイトが対象です。端末内で処理する情報、当社や利用しているサービスに送る情報、削除の方法を説明します。',
   sections: [
@@ -177,7 +180,10 @@ const jaCopy: PrivacyCopy = {
     {
       title: '4. 端末内だけに保存する情報',
       bullets: [
-        'My Routineの商品一覧、送信待ちの測定値、天気の一時的な控え。',
+        'My Routineの商品と、使い始めた日、加えた日、外した日。ご自身で入力した商品名も含みます。入力した商品名は、当社のサーバーには送りません。端末のバックアップには含まれることがあります。',
+        '送信待ちの測定値、天気の一時的な控え。',
+        '写真の撮影条件（明るさ、ピント、顔の大きさと向き）。前の写真と比べるために保存します。当社のサーバーには送りません。端末のバックアップには含まれることがあります。',
+        'ご自身が決めた次の撮影日時と、お知らせを希望したかどうか。お知らせは、ご自身でオンにしない限りオフです。当社のサーバーを通さず、iPhoneが1回だけ表示します。肌や商品のことは表示しません。前回の後の分だけを共有できるように、最後に共有した写真の日付も保存します。どれも当社のサーバーには送りません。端末のバックアップには含まれることがあります。',
         'PDFレポート。端末内で作成し、ご自身で共有しない限り外部に出ません。',
         'Siri用のデータ。Siriとの連携は、ご自身でオンにしない限りオフです。オンにすると、ご自身が実行するショートカットが、パーソナルカラーと顔のバランスの結果、最新の写真の記録（測定値、撮影日、前回の値）を端末内で読み取れます。ショートカットで別のアプリやサービスに渡すと、その内容は渡した先に送られます。',
         'ゲストモードでは、分析の履歴を当社のクラウドに保存しません。',
@@ -222,7 +228,7 @@ const jaCopy: PrivacyCopy = {
       title: '9. 第三者AIサービスへの送信',
       bullets: [
         'OpenAI、Anthropic、Google Gemini、その他の第三者AIサービスへユーザーデータを送信しません。',
-        '写真の記録は、ご自身の操作で共有できます。渡す前に、共有する内容（測定値、撮影日、以前の値、比べられるかどうか）をすべて表示し、AIアシスタントなど、ご自身が選んだアプリに渡します。写真、ユーザーID、推定年齢、位置情報は含みません。',
+        '写真の記録は、ご自身の操作で共有できます。渡す前に、共有する内容（測定値、撮影日、以前の値、比べられるかどうか、「前の写真より暗い」などの違いの種類、次の撮影予定日）をすべて表示します。My Routineの商品とその日付も、一緒に渡せます。渡すたびにご自身でオンにしない限り、商品は含みません。記録は、AIアシスタントなど、ご自身が選んだアプリに渡します。写真、ユーザーID、推定年齢、位置情報は含みません。',
         '共有した後の記録には、選んだサービスの規約とプライバシーポリシーが適用されます。当社がその控えを見たり、削除したりすることはできません。',
         '肌の分析は端末内で行い、クラウドのAIは使いません。',
         '近くのお店や施設は当社のサーバーで選び、第三者のAIモデルは使いません。',

@@ -20,7 +20,7 @@ export const APP_QUESTIONS: { question: string; answer: string }[] = [
   {
     question: "Can it compare two skin photos taken on different days?",
     answer:
-      "Only when both were measured the same way and the photo quality matches. When they do not match, the app says it has not compared them and gives the reason. It cannot tell whether the light was the same, so similar light still matters.",
+      "Only when both were measured the same way and the photo quality matches. When they do not match, the app says it has not compared them and gives the reason. It also says when the newer photo is darker, blurrier, farther away or at a different angle, because that alone can move a reading. It does not check the color of the light or makeup.",
   },
   {
     question: "Does it give a skin score or a skin age?",
@@ -30,7 +30,12 @@ export const APP_QUESTIONS: { question: string; answer: string }[] = [
   {
     question: "Can I ask an AI assistant about my result?",
     answer:
-      "Yes, on iPhone. The report has a button that shares your five readings, as text or as data, with the assistant app you choose. You see everything before it is shared, and your photo is not included. Visage AI does not send it for you.",
+      "Yes, on iPhone. The report has a button that shares your five readings, as text or as data, with the assistant app you choose. Skin Journey can share several photos over time in the same way, or only the ones taken since you last shared. You can add the products you keep in My Routine, with the days you started, added or removed them. That order in time does not show that a product caused a change. You see everything before it is shared, and your photo is not included. Visage AI does not send it for you.",
+  },
+  {
+    question: "Will it remind me to take the next photo?",
+    answer:
+      "Only if you ask. On iPhone you can choose a day for your next photo and turn on one reminder for it. It is shown once and does not repeat, and it says nothing about your skin or your products.",
   },
   {
     question: "Can Siri open it?",
