@@ -411,8 +411,8 @@ export const b2cSearchPages: B2CSearchPage[] = [
     ],
     hypothesis: "H3",
     cta: {
-      heading: "Start with one photo",
-      body: "Start with a photo and five readings of how your skin looks. Return later to follow a reading in Skin Journey; a difference is not proof of improvement.",
+      heading: "How do I compare readings from two dates?",
+      body: "Take a photo in Visage AI on iPhone and save the five readings. Take your next photo in similar light, then follow one reading in Skin Journey. A difference is not proof of improvement, and it cannot tell you which product caused it.",
       label: "Explore Visage AI",
     },
     image: {

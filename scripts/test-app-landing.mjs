@@ -241,12 +241,15 @@ test('Product Value First metadata is aligned without a placeholder share image'
     'next/script': { __esModule: true, default: () => null },
     './AppCookieBanner': { __esModule: true, default: () => null },
   }, { URL });
-  assert.equal(metadata.title, 'Visage AI — See how your skin looks in one photo');
+  assert.equal(metadata.title, 'Visage AI: Skin Advisor | Photo Progress Tracker for iPhone');
   assert.equal(metadata.openGraph.title, metadata.title);
   assert.equal(metadata.twitter.title, metadata.title);
   assert.equal(metadata.openGraph.description, metadata.description);
   assert.equal(metadata.twitter.description, metadata.description);
   assert.match(metadata.description, /Five plain readings/);
+  assert.match(metadata.description, /Skin Journey on iPhone/);
+  assert.equal(metadata.itunes.appId, '6748892785');
+  assert.ok(metadata.alternates.canonical.endsWith('/app'));
   assert.match(metadata.description, /not a medical diagnosis/);
   assert.equal(metadata.openGraph.images, undefined);
   assert.equal(metadata.twitter.images, undefined);

@@ -92,7 +92,18 @@ export default function middleware(req: NextRequest) {
   // exact matches only so kept sub-pages are never caught).
   if (p === '/' || p === '/en' || p === '/ja' || p === '/en/' || p === '/ja/') {
     url.pathname = '/app';
+    const incoming = new URLSearchParams(url.search);
     url.search = '';
+    // Only previously reviewed public campaign labels. No IDs, free text or duplicate keys.
+    const allowed: Record<string, readonly string[]> = {
+      utm_source: ['google', 'chatgpt.com', 'claude.ai', 'chat.openai.com', 'gemini.google.com', 'perplexity.ai', 'www.perplexity.ai', 'copilot.microsoft.com', 'threads', 'meta', 'instagram', 'qa', 'creator', 'qa_internal'],
+      utm_medium: ['organic', 'ai-assistant', 'social', 'paid_social', 'manual', 'qa', 'internal_qa', 'readiness_test'],
+      utm_campaign: ['visage_retest', 'owned-web-pvf-oct26', 'ai-chat-dec26', 'b1_lp_20261020', 'w1_message_test'],
+    };
+    for (const [key, values] of Object.entries(allowed)) {
+      const supplied = incoming.getAll(key);
+      if (supplied.length === 1 && values.includes(supplied[0])) url.searchParams.set(key, supplied[0]);
+    }
     return NextResponse.redirect(url, 302);
   }
 

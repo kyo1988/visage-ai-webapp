@@ -6,9 +6,9 @@ import { APP_FACTS } from "@/content/app-facts";
 const base =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.visageaiconsulting.com";
 
-const TITLE = "Visage AI — See how your skin looks in one photo";
+const TITLE = "Visage AI: Skin Advisor | Photo Progress Tracker for iPhone";
 const DESCRIPTION =
-  "Five plain readings from one photo: texture, brightness, clarity, lip line and eye area, next to your earlier records. Cosmetic information only, not a medical diagnosis.";
+  "Five plain readings from one photo. Track a reading across dates in Skin Journey on iPhone. Cosmetic information only, not a medical diagnosis.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -50,6 +50,8 @@ const APP_JSON_LD = {
   operatingSystem: APP_FACTS.operatingSystem,
   applicationCategory: "Health & Fitness",
   identifier: APP_FACTS.appStoreId,
+  author: { "@type": "Person", name: "Kyoichiro Harada" },
+  "@id": `${base}/app#software`,
   url: `${base}/app`,
   sameAs: APP_FACTS.storeUrl,
   downloadUrl: APP_FACTS.storeUrl,

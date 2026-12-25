@@ -64,9 +64,11 @@ export default function AppLandingPage() {
         <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-y-2 px-5 pb-6 pt-3 sm:gap-y-5 sm:px-10 sm:pb-14 sm:pt-9 lg:min-h-[680px] lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:items-center lg:gap-x-16 lg:px-14 lg:py-16">
           <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <h1 id="hero-title" className="text-[clamp(2.4rem,10.25vw,3.1rem)] font-normal leading-[1.015] tracking-[-0.045em] text-[#26231f] lg:text-[clamp(4rem,5.35vw,5.5rem)]" style={serif}>
+              <span className="mb-3 block text-base tracking-normal">Visage AI: Skin Advisor for iPhone</span>
               See how your skin <span className="block">looks in one photo.</span>
             </h1>
             <p className="mt-2 text-[15px] leading-[1.4] text-[#5d5850] sm:mt-5 sm:text-[19px]">Five plain readings, next to your earlier records.</p>
+            <p className="mt-2 text-sm text-[#5d5850]">By Kyoichiro Harada · App Store ID 6748892785</p>
             <figure className="relative mt-3 aspect-[3.1] w-full overflow-hidden bg-[#e6d8c8] sm:mt-8 lg:max-w-[530px]">
               <Image
                 src="/images/app-landing/496/photo-input-still-life.webp"
@@ -134,6 +136,11 @@ export default function AppLandingPage() {
             <Eyebrow>04 / Skin Journey</Eyebrow>
             <h2 id="journey-title" className="mt-4 text-[clamp(2.35rem,5vw,4.8rem)] font-normal leading-[1.06] tracking-[-0.04em]" style={serif}>Look back, with context.</h2>
             <p className="mt-5 max-w-[480px] text-[14px] leading-[1.75] text-[#615b54] sm:text-[16px]">Pick a reading and follow your own record. Changes are not proof of skin improvement or a product&apos;s effect.</p>
+            <nav aria-label="Skincare guides" className="mt-5 flex flex-col gap-3 text-sm underline">
+              <a href="/learn/how-to-track-skincare-routine-progress">How to compare two photos in similar light</a>
+              <a href="/learn/do-i-need-another-skincare-product">Do I need another skincare product?</a>
+              <a href="/learn">All skincare guides</a>
+            </nav>
           </div>
           <figure className="w-[185px] shrink-0 sm:w-[230px]">
             <Image
