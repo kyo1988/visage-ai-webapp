@@ -16,6 +16,8 @@ export interface ContentSection {
   heading: string;
   paragraphs?: string[];
   list?: string[];
+  /** One page outside this site, shown below the text. */
+  link?: { label: string; href: string };
 }
 
 export interface CtaCopy {
@@ -618,6 +620,10 @@ export const b2cSearchPages: B2CSearchPage[] = [
           "The readings are cosmetic information, and an assistant's reply about them is not a diagnosis or treatment advice. If something about your skin worries you, ask a doctor or pharmacist.",
           "For assistants that support plugins, there is also a public reference, Visage AI Photo Record. It explains the readings and the rules for comparing them. It does not connect to the app, and it cannot see your photos or your saved records.",
         ],
+        link: {
+          label: "See this reference on Glama, a public directory of services for AI assistants",
+          href: "https://glama.ai/mcp/connectors/io.github.kyo1988/visage-ai-photo-guide",
+        },
       },
     ],
     faqs: [

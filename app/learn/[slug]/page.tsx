@@ -144,6 +144,16 @@ export default function LearnArticlePage({ params }: Props) {
                   ))}
                 </ol>
               )}
+              {section.link && (
+                <p className="mt-4 text-base md:text-lg">
+                  <a
+                    href={section.link.href}
+                    className="text-[#5F46BE] underline hover:opacity-80"
+                  >
+                    {section.link.label}
+                  </a>
+                </p>
+              )}
             </section>
           ))}
         </div>
