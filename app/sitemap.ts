@@ -16,10 +16,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/ja/learn/do-i-need-another-skincare-product',
     '/ja/learn/skincare-before-buying-checklist'
   ];
-  const now = new Date();
+  const enToJa: Record<string, string> = {
+    '/learn': '/ja/learn',
+    '/learn/is-my-skincare-routine-enough': '/ja/learn/skincare-routine-review',
+    '/learn/do-i-need-another-skincare-product': '/ja/learn/do-i-need-another-skincare-product',
+    '/learn/skincare-checklist-before-buying': '/ja/learn/skincare-before-buying-checklist',
+  };
+  function alternates(path: string) {
+    const pair = Object.entries(enToJa).find(([en, ja]) => path === en || path === ja);
+    return pair ? { alternates: { languages: {
+      en: base + pair[0], ja: base + pair[1], 'x-default': base + pair[0],
+    } } } : {};
+  }
   return paths.map((p) => ({
     url: base + p,
-    lastModified: now,
+    ...alternates(p),
     changeFrequency: 'weekly' as const,
     priority: p === '/app' ? 0.9 : 0.7,
   }));

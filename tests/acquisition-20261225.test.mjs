@@ -68,3 +68,27 @@ test('the app page says which app it is and leads to the guides', () => {
   for (const guide of ['/learn', '/learn/how-to-track-skincare-routine-progress', '/learn/do-i-need-another-skincare-product']) assert.ok(page.includes(`href="${guide}"`), guide);
   assert.match(read('content/b2c-search-pages.ts'), /How do I compare readings from two dates\?/);
 });
+
+test('the sitemap lists each page once, pairs the languages the pages declare, and claims no made-up update time', () => {
+  const pages = load('content/b2c-search-pages.ts');
+  const env = { process: { env: {} } };
+  const list = load('app/sitemap.ts', env, { '@/content/b2c-search-pages': pages }).default();
+  const base = 'https://www.visageaiconsulting.com';
+  const urls = list.map((entry) => entry.url);
+  assert.equal(new Set(urls).size, urls.length);
+  assert.ok(list.every((entry) => !('lastModified' in entry)));
+  for (const entry of list) {
+    const languages = entry.alternates?.languages;
+    if (!languages) continue;
+    assert.ok([languages.en, languages.ja].includes(entry.url));
+    assert.equal(languages['x-default'], languages.en);
+    for (const other of [languages.en, languages.ja]) {
+      const pair = list.find((candidate) => candidate.url === other);
+      assert.deepEqual({ ...pair.alternates.languages }, { ...languages });
+    }
+  }
+  // The same pairs as the ones in the article pages themselves.
+  const declared = [...read('app/learn/[slug]/page.tsx').match(/JAPANESE_EQUIVALENTS[^{]*\{([^}]*)\}/)[1].matchAll(/"([^"]+)": "([^"]+)"/g)];
+  const listed = list.filter((entry) => entry.alternates && entry.url.startsWith(base + '/learn/')).map((entry) => [entry.url, entry.alternates.languages.ja]);
+  assert.deepEqual(JSON.parse(JSON.stringify(listed)).sort(), declared.map(([, en, ja]) => [`${base}/learn/${en}`, `${base}/ja/learn/${ja}`]).sort());
+});
