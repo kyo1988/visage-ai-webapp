@@ -38,7 +38,7 @@ const STOPPED_SHARE_PATH = /^\/(?:(?:ja|en)\/)?(?:report|result|direct-view|stor
 
 // First segments that are real addresses. Any other one is not a page: without this it
 // would match /[locale], whose layout can only answer with an empty document.
-const TOP_LEVEL = new Set(['app', 'learn', 'mcp', 'api', '.well-known']);
+const TOP_LEVEL = new Set(['app', 'learn', 'add', 'mcp', 'api', '.well-known']);
 
 const STOPPED_APIS = new Set(['/api/demo-request', '/api/whitepaper/submit']);
 

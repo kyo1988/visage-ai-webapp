@@ -20,6 +20,8 @@ export default function VercelMarketingAnalytics({
   // single canonical hostname and never load the SDK in other projects.
   const isAllowedNow = () => {
     if (typeof window === "undefined") return false;
+    // That page has product names in its address and says it has no analytics.
+    if (window.location.pathname.startsWith("/add")) return false;
     try {
       return permitsMarketingAnalytics(
         localStorage.getItem("ga_consent"),

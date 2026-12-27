@@ -32,6 +32,31 @@ function load(file, imports = {}, globals = {}) {
 }
 
 const facts = load('content/app-facts.ts');
+const store = load('app/lib/app-store-link.ts', {}, { URL });
+
+test('installs from an AI assistant are counted apart, and nothing is guessed', () => {
+  const { appStoreUrl, APP_STORE_URL, APP_STORE_URL_FROM_CHAT } = store;
+  assert.equal(APP_STORE_URL, destination);
+  assert.equal(APP_STORE_URL_FROM_CHAT, destination.replace('owned-web-pvf-oct26', 'ai-chat-dec26'));
+  for (const source of ['chatgpt.com', 'ChatGPT.com ', 'www.perplexity.ai']) {
+    assert.equal(appStoreUrl(source, ''), APP_STORE_URL_FROM_CHAT, source);
+  }
+  assert.equal(appStoreUrl(undefined, 'https://claude.ai/'), APP_STORE_URL_FROM_CHAT);
+  assert.equal(appStoreUrl(undefined, 'https://gemini.google.com/app'), APP_STORE_URL_FROM_CHAT);
+  for (const [source, referrer] of [[undefined, undefined], ['google', 'https://www.google.com/'], ['notchatgpt.com', ''], ['', 'https://chatgpt.com.example.invalid/'], ['', 'not an address']]) {
+    assert.equal(appStoreUrl(source, referrer), APP_STORE_URL, `${source} ${referrer}`);
+  }
+});
+
+test('a person who came from a chat, or sits at a computer, sees the next step', () => {
+  const html = renderToStaticMarkup(page());
+  assert.ok(html.indexOf('href="#from-a-chat"') < html.indexOf('Keep the day simple.'));
+  assert.equal(html.split('id="from-a-chat"').length, 2);
+  assert.ok(html.slice(html.indexOf('id="from-a-chat"')).indexOf(facts.CHAT_RETURN_QUESTION) < 120);
+  assert.ok(html.includes('QR code that opens this page on an iPhone'));
+  const add = read('app/add/page.tsx');
+  assert.ok(add.indexOf('Get it first') < add.indexOf('Copy and open Visage AI'));
+});
 
 test('the page says what the app is, in the same words as its structured data', () => {
   const html = renderToStaticMarkup(page());
@@ -76,9 +101,35 @@ function page(track = () => {}, utms = {}) {
     '@/messages/en.json': en,
     '@/app/lib/analytics': { track },
     '@/app/lib/utm-capture': { getCurrentUtms: () => utms },
+    '@/app/lib/app-store-link': store,
+    './AppQr': load('app/app/AppQr.tsx'),
     '@/components/analytics/marketingClickTracking': { trackConsentedMarketingClick: () => {} },
   }).default();
 }
+
+test('the page that takes a chat list to the app keeps the names in the browser', () => {
+  const { readChatProducts } = load('app/lib/chat-products.ts');
+  const list = (hash) => Array.from(readChatProducts(hash));
+  assert.deepEqual(list('#p=Cleanser:%20Some%20Cleanser&p=Other%20Serum%2010%25%20%2B%20Zinc'),
+    ['Cleanser: Some Cleanser', 'Other Serum 10% + Zinc']);
+  assert.deepEqual(list('#p=Some+Balm+Duo+'), ['Some Balm Duo+']);
+  assert.deepEqual(list('#p=Same%20Name&p=Same%20Name'), ['Same Name']);
+  for (const bad of ['', '#top', '#p=', '#p=%E3%81', '#p=a%0Ab%0Acd', `#p=${'x'.repeat(101)}`,
+    '#p=Visit%20https%3A%2F%2Fexample.invalid', '#p=Write%20to%20a%40example.invalid']) {
+    assert.deepEqual(list(bad), [], bad);
+  }
+  assert.equal(list('#' + Array.from({ length: 40 }, (_, i) => `p=Serum%20${i}`).join('&')).length, 12);
+
+  const page = read('app/add/page.tsx');
+  assert.match(page, /window\.location\.href = "visageai:\/\/routine";/);
+  for (const file of ['app/add/page.tsx', 'app/add/layout.tsx', 'app/lib/chat-products.ts']) {
+    assert.doesNotMatch(read(file), /gtag|analytics"|track\(|console\.|fetch\(|Storage|cookie/i, file);
+  }
+  assert.match(read('app/add/layout.tsx'), /index: false/);
+  assert.match(read('components/analytics/VercelMarketingAnalytics.tsx'), /pathname\.startsWith\("\/add"\)\) return false/);
+  // Without this the link would open the app, with the names in it.
+  assert.doesNotMatch(read('public/.well-known/apple-app-site-association'), /add/);
+});
 
 test('editorial product-first hero matches reviewed direction, preserves source screens and footer', () => {
   const tree = page();
@@ -137,21 +188,22 @@ test('copy distinguishes category presence and readings from efficacy claims', (
   assert.equal(copy.trustMedical, 'Cosmetic information, not a medical diagnosis');
 });
 
-test('both CTA entrances preserve canonical destination and existing event payload with QA UTMs', () => {
+test('every CTA entrance keeps the canonical destination and the existing event payload with QA UTMs', () => {
   const events = [];
   const utms = { utm_source: 'qa', utm_medium: 'manual', utm_campaign: 'b1_lp_20261020', utm_term: 'consent_accept', utm_content: 'hero' };
   const links = elements(page((...args) => events.push(args), utms)).filter((el) => el.props['data-analytics-id'] === 'app_store_cta_click');
-  assert.equal(links.length, 2);
+  const from = ['header', 'hero', 'closing'];
+  assert.equal(links.length, from.length);
   links.forEach((link, i) => {
     assert.equal(link.props.href, destination);
-    assert.equal(link.props.children, 'Get Visage AI');
+    assert.equal(link.props.children, i === 0 ? 'Get it on the App Store' : 'Get Visage AI');
     assert.ok(!/rounded-full|bg-\[|border-/.test(link.props.className), 'CTA must remain buttonless');
     assert.match(link.props.className, /underline/);
     assert.equal(link.props.target, '_blank');
     assert.match(link.props.rel, /noopener/);
     link.props.onClick();
     assert.equal(events[i][0], 'app_store_cta_click');
-    assert.deepEqual(JSON.parse(JSON.stringify(events[i][1])), { from: i === 0 ? 'hero' : 'closing', page: '/app', ...utms });
+    assert.deepEqual(JSON.parse(JSON.stringify(events[i][1])), { from: from[i], page: '/app', ...utms });
   });
 });
 

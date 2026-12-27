@@ -12,6 +12,9 @@ export const APP_FACTS = {
     "An iPhone and iPad app that reads five things from one face photo (texture, brightness, clarity, lip line and eye area) and sets them beside your earlier results only when the two can be compared.",
 };
 
+export const CHAT_RETURN_QUESTION =
+  "I came from a chat with an AI assistant. How do I go back with my result?";
+
 export const APP_QUESTIONS: { question: string; answer: string }[] = [
   {
     question: "What is Visage AI?",
@@ -31,6 +34,16 @@ export const APP_QUESTIONS: { question: string; answer: string }[] = [
     question: "Can I ask an AI assistant about my result?",
     answer:
       "Yes, on iPhone. The report has a button that shares your five readings, as text or as data, with the assistant app you choose. Skin Journey can share several photos over time in the same way, or only the ones taken since you last shared. You can add the products you keep in My Routine, with the days you started, added or removed them. That order in time does not show that a product caused a change. You see everything before it is shared, and your photo is not included. Visage AI does not send it for you.",
+  },
+  {
+    question: CHAT_RETURN_QUESTION,
+    answer:
+      "On iPhone, take your photo and open the report. Choose See it and copy, check the text, copy it, then go back to your chat and paste it. The text has your five readings and no photo. Copying lets you carry on in the same chat.",
+  },
+  {
+    question: "Can I add products an AI assistant listed?",
+    answer:
+      "Yes, on iPhone. Copy the list from your chat and paste it in My Routine. The app shows each name so you can compare it with your pack, says when a name could mean more than one product, and adds only what you choose. The text is read on your phone and is not sent anywhere.",
   },
   {
     question: "Will it remind me to take the next photo?",

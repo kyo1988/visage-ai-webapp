@@ -30,7 +30,7 @@ type PrivacyCopy = {
 
 const enCopy: PrivacyCopy = {
   pageTitle: 'Privacy Policy',
-  updatedAt: 'Last Updated: December 26, 2026',
+  updatedAt: 'Last Updated: December 27, 2026',
   intro:
     'This policy covers the Visage AI iPhone app and this website. It explains what is processed on your device, what is sent to us and to the services we use, and how to have it deleted.',
   sections: [
@@ -67,7 +67,7 @@ const enCopy: PrivacyCopy = {
     {
       title: '4. What Stays on Your Device',
       bullets: [
-        'The products in My Routine, with the days you started, added or removed them. This includes product names you type yourself, which are not sent to our servers. It may be part of your device backup.',
+        'The products in My Routine, with the days you started, added or removed them. This includes product names you type yourself or paste from an AI chat, which are not sent to our servers. It may be part of your device backup.',
         'Readings waiting to be sent, and a short-term copy of the weather.',
         'How each photo was taken: brightness, focus, and the size and angle of the face. The app keeps this to compare a photo with your earlier one. It is not sent to our servers. It may be part of your device backup.',
         'The day and time you choose for your next photo, and whether you asked for a reminder. The reminder is off unless you turn it on. Your iPhone shows it once, without our servers, and it says nothing about your skin or products. The app also keeps the date of the newest photo you shared, so that you can share only what is new. These are not sent to our servers. They may be part of your device backup.',
@@ -143,7 +143,7 @@ const enCopy: PrivacyCopy = {
 
 const jaCopy: PrivacyCopy = {
   pageTitle: 'プライバシーポリシー',
-  updatedAt: '最終更新日: 2026年12月26日',
+  updatedAt: '最終更新日: 2026年12月27日',
   intro:
     'このポリシーは、iPhoneアプリ「Visage AI」とこのウェブサイトが対象です。端末内で処理する情報、当社や利用しているサービスに送る情報、削除の方法を説明します。',
   sections: [
@@ -180,7 +180,7 @@ const jaCopy: PrivacyCopy = {
     {
       title: '4. 端末内だけに保存する情報',
       bullets: [
-        'My Routineの商品と、使い始めた日、加えた日、外した日。ご自身で入力した商品名も含みます。入力した商品名は、当社のサーバーには送りません。端末のバックアップには含まれることがあります。',
+        'My Routineの商品と、使い始めた日、加えた日、外した日。ご自身で入力した商品名や、AIとの会話から貼り付けた商品名も含みます。これらの商品名は、当社のサーバーには送りません。端末のバックアップには含まれることがあります。',
         '送信待ちの測定値、天気の一時的な控え。',
         '写真の撮影条件（明るさ、ピント、顔の大きさと向き）。前の写真と比べるために保存します。当社のサーバーには送りません。端末のバックアップには含まれることがあります。',
         'ご自身が決めた次の撮影日時と、お知らせを希望したかどうか。お知らせは、ご自身でオンにしない限りオフです。当社のサーバーを通さず、iPhoneが1回だけ表示します。肌や商品のことは表示しません。前回の後の分だけを共有できるように、最後に共有した写真の日付も保存します。どれも当社のサーバーには送りません。端末のバックアップには含まれることがあります。',

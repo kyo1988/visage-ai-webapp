@@ -5,26 +5,27 @@ import { track } from "@/app/lib/analytics";
 import { trackConsentedMarketingClick } from "@/components/analytics/marketingClickTracking";
 import { getCurrentUtms } from "@/app/lib/utm-capture";
 import messages from "@/messages/en.json";
-import { APP_QUESTIONS } from "@/content/app-facts";
+import { APP_QUESTIONS, CHAT_RETURN_QUESTION } from "@/content/app-facts";
+import { APP_STORE_URL, appStoreUrl } from "@/app/lib/app-store-link";
+import AppQr from "./AppQr";
 
 const copy = messages.landing.consumerApp;
 
-// The regular product page. The custom page (ppid) still shows pre-4.11.0
-// screens. pt and ct are unchanged, so App Store campaign reports continue.
-const APP_STORE_URL =
-  "https://apps.apple.com/app/visage-ai-skin-advisor/id6748892785?pt=127999842&ct=owned-web-pvf-oct26&mt=8";
-
+// The regular product page. The custom page (ppid) still shows pre-4.11.0 screens.
 const serif = { fontFamily: "'Iowan Old Style', 'Baskerville', Georgia, serif" };
 
-function AppStoreLink({ from, inverse = false }: { from: string; inverse?: boolean }) {
+function AppStoreLink({ from, inverse = false, label = "Get Visage AI" }: { from: string; inverse?: boolean; label?: string }) {
   return (
     <a
       href={APP_STORE_URL}
       target="_blank"
       rel="noopener noreferrer"
       data-analytics-id="app_store_cta_click"
-      onClick={() => {
+      onClick={(event) => {
         const utms = getCurrentUtms();
+        if (event?.currentTarget) {
+          event.currentTarget.href = appStoreUrl(utms.utm_source, document.referrer);
+        }
         track("app_store_cta_click", {
           from,
           page: "/app",
@@ -41,7 +42,7 @@ function AppStoreLink({ from, inverse = false }: { from: string; inverse?: boole
         (inverse ? "text-[#f6f1e9] decoration-[#d4cabe] hover:text-white " : "text-[#252522] decoration-[#6d6258] hover:text-[#0e120f]")
       }
     >
-      Get Visage AI
+      {label}
     </a>
   );
 }
@@ -56,7 +57,11 @@ export default function AppLandingPage() {
       <header className="border-b border-[#e9e5df]">
         <nav aria-label="Main navigation" className="mx-auto flex h-[52px] max-w-[1280px] items-center justify-between px-5 sm:h-16 sm:px-10 lg:px-14">
           <a href="#top" className="inline-flex min-h-11 items-center text-[22px] tracking-[-0.025em] text-[#292723] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#574f45]" style={serif}>Visage AI</a>
-          <a href="#inside" className="inline-flex min-h-11 items-center text-[12px] tracking-[0.03em] text-[#66615a] underline-offset-4 hover:underline sm:text-[13px]">Inside the app</a>
+          <div className="flex items-center gap-5 sm:gap-8">
+            <a href="#inside" className="hidden min-h-11 items-center text-[12px] tracking-[0.03em] text-[#66615a] underline-offset-4 hover:underline sm:inline-flex sm:text-[13px]">Inside the app</a>
+            {/* On a phone the first link below sits under the cookie notice. */}
+            <AppStoreLink from="header" label="Get it on the App Store" />
+          </div>
         </nav>
       </header>
 
@@ -104,7 +109,14 @@ export default function AppLandingPage() {
 
           <div className="flex flex-col items-start gap-0 lg:col-start-1 lg:row-start-2 lg:self-start">
             <AppStoreLink from="hero" />
+            <p className="mb-2 max-w-[410px] text-[14px] leading-[1.5] text-[#5d5850] sm:text-[15px]">
+              Came from a chat with an AI assistant? <a href="#from-a-chat" className="underline underline-offset-4">Take your readings back to it</a>.
+            </p>
             <p className="max-w-[410px] text-[12px] leading-[1.4] text-[#67615a] sm:mt-1 sm:text-[13px]">Higher is not better or worse. Light, angle, focus and makeup can change the values. Cosmetic information only. Not a medical diagnosis.</p>
+            <div className="mt-6 hidden items-center gap-4 lg:flex">
+              <AppQr />
+              <p className="max-w-[230px] text-[14px] leading-[1.5] text-[#5d5850]">On a computer? Point your iPhone camera here to open this page on your phone.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -161,7 +173,7 @@ export default function AppLandingPage() {
           <h2 id="questions-title" className="text-[clamp(1.9rem,3.4vw,3rem)] font-normal leading-[1.1] tracking-[-0.03em]" style={serif}>What it does, in plain words</h2>
           <dl className="mt-8 grid gap-x-16 gap-y-8 md:grid-cols-2">
             {APP_QUESTIONS.map(({ question, answer }) => (
-              <div key={question}>
+              <div key={question} id={question === CHAT_RETURN_QUESTION ? "from-a-chat" : undefined} className="scroll-mt-6">
                 <dt className="text-[16px] font-medium leading-[1.4] text-[#292723] sm:text-[17px]">{question}</dt>
                 <dd className="mt-2 text-[14px] leading-[1.7] text-[#615b54] sm:text-[16px]">{answer}</dd>
               </div>
