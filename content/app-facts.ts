@@ -26,6 +26,11 @@ export const APP_QUESTIONS: { question: string; answer: string }[] = [
       "Only when both were measured the same way and the photo quality matches. When they do not match, the app says it has not compared them and gives the reason. It also says when the newer photo is darker, blurrier, farther away or at a different angle, because that alone can move a reading. It does not check the color of the light or makeup.",
   },
   {
+    question: "Does it help me take the next photo the same way as the last one?",
+    answer:
+      "Yes, from the second photo you take with version 4.20 or later. While the camera is open, the app says one thing at a time, for example that the picture is darker or farther away than last time. You can take the photo anyway. It cannot make two photos identical, and it does not check the color of the light or makeup.",
+  },
+  {
     question: "Does it give a skin score or a skin age?",
     answer:
       "No. There is no overall score, no skin age and no skin type. Each reading runs from 0 to 100, and higher is not better or worse.",

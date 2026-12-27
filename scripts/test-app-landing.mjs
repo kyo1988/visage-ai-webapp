@@ -120,6 +120,28 @@ test('the page that takes a chat list to the app keeps the names in the browser'
   }
   assert.equal(list('#' + Array.from({ length: 40 }, (_, i) => `p=Serum%20${i}`).join('&')).length, 12);
 
+  // The app up to 4.20 needs the space after the step.
+  assert.deepEqual(list('#p=Cleanser:CeraVe%20Foaming&p=Serum%3AOther%20Serum&p=Toner%20:Some%20Toner'),
+    ['Cleanser: CeraVe Foaming', 'Serum: Other Serum', 'Toner: Some Toner']);
+  assert.deepEqual(list('#p=' + encodeURIComponent('洗顔:セラヴィ クレンザー') + '&p=日焼け止め：ビオレUV SPF50+'),
+    ['洗顔: セラヴィ クレンザー', '日焼け止め：ビオレUV SPF50+']);
+  assert.deepEqual(list('#p=Brand%20Ratio%201:1%20Serum'), ['Brand Ratio 1:1 Serum']);
+  // Signs a writer left as they are.
+  assert.deepEqual(list('#p=Serum:Niacinamide%2010%%20+%20Zinc%201%&p=Serum:Vitamin C 15% Serum'),
+    ['Serum: Niacinamide 10% + Zinc 1%', 'Serum: Vitamin C 15% Serum']);
+  assert.deepEqual(list('#p=Moisturizer:Fresh%20&%20Co%20Cream&p=Serum:Next%20One'),
+    ['Moisturizer: Fresh & Co Cream', 'Serum: Next One']);
+  assert.deepEqual(list('#p=Cleanser:One%20Thing&amp;p=Serum:Two%20Things'), ['Cleanser: One Thing', 'Serum: Two Things']);
+  assert.deepEqual(list('#p=Serum:One%20Thing&utm_source=chat&x'), ['Serum: One Thing']);
+  assert.deepEqual(list('#p=Cleanser:CeraVe%2520Foaming'), ['Cleanser: CeraVe Foaming']);
+  for (const bad of ['#p=https%253A%252F%252Fexample.invalid%2520x', '#p=Serum:https://example.invalid', '#p=a%250Ab%2520c']) {
+    assert.deepEqual(list(bad), [], bad);
+  }
+  for (const name of ["L'Oréal Revitalift 1.5%", 'La Roche-Posay Cicaplast Baume B5+', 'Dr.Jart+ Ceramidin (50 ml)',
+    'No.3 Skin/Softening #3', 'Fresh & Co "Soy" Cream', 'メラノCC 薬用しみ集中対策 美容液', '메디힐 티트리 패드', 'Crème 3-en-1 = Duo?']) {
+    assert.deepEqual(list('#p=' + encodeURIComponent(`Serum:${name}`)), [`Serum: ${name}`]);
+  }
+
   const page = read('app/add/page.tsx');
   assert.match(page, /window\.location\.href = "visageai:\/\/routine";/);
   for (const file of ['app/add/page.tsx', 'app/add/layout.tsx', 'app/lib/chat-products.ts']) {
@@ -322,4 +344,13 @@ test('Product Value First metadata is aligned and shares a real picture', () => 
   let at = 2;
   while (![0xffc0, 0xffc2].includes(picture.readUInt16BE(at))) at += 2 + picture.readUInt16BE(at + 2);
   assert.deepEqual([picture.readUInt16BE(at + 7), picture.readUInt16BE(at + 5)], [1200, 630]);
+});
+
+test('the way the next photo is matched is said with its limits, and the policy names what is kept', () => {
+  const facts = read('content/app-facts.ts');
+  assert.ok(facts.includes('Does it help me take the next photo the same way as the last one?'));
+  assert.ok(facts.includes('It cannot make two photos identical'));
+  const policy = read('app/[locale]/privacy/page.tsx');
+  assert.ok(policy.includes('The camera picture itself is not kept.'));
+  assert.ok(policy.includes('映像そのものは保存しません。'));
 });

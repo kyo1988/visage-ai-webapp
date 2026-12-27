@@ -30,7 +30,7 @@ type PrivacyCopy = {
 
 const enCopy: PrivacyCopy = {
   pageTitle: 'Privacy Policy',
-  updatedAt: 'Last Updated: December 27, 2026',
+  updatedAt: 'Last Updated: December 28, 2026',
   intro:
     'This policy covers the Visage AI iPhone app and this website. It explains what is processed on your device, what is sent to us and to the services we use, and how to have it deleted.',
   sections: [
@@ -69,7 +69,7 @@ const enCopy: PrivacyCopy = {
       bullets: [
         'The products in My Routine, with the days you started, added or removed them. This includes product names you type yourself or paste from an AI chat, which are not sent to our servers. It may be part of your device backup.',
         'Readings waiting to be sent, and a short-term copy of the weather.',
-        'How each photo was taken: brightness, focus, and the size and angle of the face. The app keeps this to compare a photo with your earlier one. It is not sent to our servers. It may be part of your device backup.',
+        'How each photo was taken: brightness, focus, and the size and angle of the face. For your latest photo, also how the camera picture looked at that moment: brightness, focus, which side was lighter, and where the face was. The app keeps these to compare a photo with your earlier one and to help you take the next one the same way. The camera picture itself is not kept. These are not sent to our servers. They may be part of your device backup.',
         'The day and time you choose for your next photo, and whether you asked for a reminder. The reminder is off unless you turn it on. Your iPhone shows it once, without our servers, and it says nothing about your skin or products. The app also keeps the date of the newest photo you shared, so that you can share only what is new. These are not sent to our servers. They may be part of your device backup.',
         'PDF reports. They are created on your device and leave it only if you share them.',
         'Siri data. Siri access is off unless you turn it on. When it is on, shortcuts you run on your device can read your personal color and face balance results and your latest photo record: the readings, the date, and earlier readings. A shortcut that passes them to another app or service sends them there.',
@@ -143,7 +143,7 @@ const enCopy: PrivacyCopy = {
 
 const jaCopy: PrivacyCopy = {
   pageTitle: 'プライバシーポリシー',
-  updatedAt: '最終更新日: 2026年12月27日',
+  updatedAt: '最終更新日: 2026年12月28日',
   intro:
     'このポリシーは、iPhoneアプリ「Visage AI」とこのウェブサイトが対象です。端末内で処理する情報、当社や利用しているサービスに送る情報、削除の方法を説明します。',
   sections: [
@@ -182,7 +182,7 @@ const jaCopy: PrivacyCopy = {
       bullets: [
         'My Routineの商品と、使い始めた日、加えた日、外した日。ご自身で入力した商品名や、AIとの会話から貼り付けた商品名も含みます。これらの商品名は、当社のサーバーには送りません。端末のバックアップには含まれることがあります。',
         '送信待ちの測定値、天気の一時的な控え。',
-        '写真の撮影条件（明るさ、ピント、顔の大きさと向き）。前の写真と比べるために保存します。当社のサーバーには送りません。端末のバックアップには含まれることがあります。',
+        '写真の撮影条件（明るさ、ピント、顔の大きさと向き）。前の写真と比べるために保存します。次も同じように撮れるよう、最後に撮った瞬間のカメラ映像の明るさ、ピント、光の当たる側、顔の位置と大きさと向きも保存します。映像そのものは保存しません。当社のサーバーには送りません。端末のバックアップには含まれることがあります。',
         'ご自身が決めた次の撮影日時と、お知らせを希望したかどうか。お知らせは、ご自身でオンにしない限りオフです。当社のサーバーを通さず、iPhoneが1回だけ表示します。肌や商品のことは表示しません。前回の後の分だけを共有できるように、最後に共有した写真の日付も保存します。どれも当社のサーバーには送りません。端末のバックアップには含まれることがあります。',
         'PDFレポート。端末内で作成し、ご自身で共有しない限り外部に出ません。',
         'Siri用のデータ。Siriとの連携は、ご自身でオンにしない限りオフです。オンにすると、ご自身が実行するショートカットが、パーソナルカラーと顔のバランスの結果、最新の写真の記録（測定値、撮影日、前回の値）を端末内で読み取れます。ショートカットで別のアプリやサービスに渡すと、その内容は渡した先に送られます。',
